@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Professional Portfolio" id="meta-desc"/>
+  <title id="page-title">Portfolio</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- Particle canvas (behind everything) -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" class="back-to-top" title="Back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- ── LOADER ── -->
+  <transition name="loader-fade">
+    <div class="loader" v-if="loading">
+      <div class="loader-inner">
+        <div class="loader-bar"></div>
+        <p class="loader-text">Loading<span class="loader-dots">...</span></p>
+      </div>
+    </div>
+  </transition>
+
+  <!-- ── NAVBAR ── -->
+  <nav :class="['navbar', {scrolled: scrolled}]">
+    <a class="nav-brand" @click="scrollTo('hero')">{{ data.name || 'Portfolio' }}</a>
+    <button class="nav-toggle" @click="mobileMenu=!mobileMenu" :class="{open: mobileMenu}" aria-label="menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div :class="['nav-links', {open: mobileMenu}]">
+      <a @click="scrollTo('about');   mobileMenu=false" data-section="about">About</a>
+      <a @click="scrollTo('services');mobileMenu=false" data-section="services">Services</a>
+      <a @click="scrollTo('works');   mobileMenu=false" data-section="works">Works</a>
+      <a @click="scrollTo('testimonials'); mobileMenu=false" data-section="testimonials">Reviews</a>
+      <a @click="scrollTo('contact'); mobileMenu=false" data-section="contact">Contact</a>
+     <!-- <a class="nav-cta" href="dashboard.html">⚙ Dashboard</a>-->
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════ -->
+  <section id="hero" class="hero">
+    <div class="hero-noise"></div>
+    <div class="hero-grid-lines"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow" data-aos="fade-down" data-aos-duration="700">
+        <span class="eyebrow-dot"></span>
+        <span>{{ data.status || 'Available for work' }}</span>
+      </div>
+
+      <h1 class="hero-title" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
+        <span class="title-line">Hello, I'm</span>
+        <em class="title-name" :data-text="data.firstname || data.name || 'Your Name'">
+          {{ data.firstname || data.name || 'Your Name' }}
+        </em>
+      </h1>
+
+      <!-- Typed roles subtitle -->
+      <p class="hero-role-line" data-aos="fade-up" data-aos-duration="800" data-aos-delay="220">
+        <span id="typed-roles" class="typed-wrap"></span><span class="typed-cursor"></span>
+      </p>
+
+      <p class="hero-tagline" data-aos="fade-up" data-aos-duration="900" data-aos-delay="300">
+        {{ data.tagline || 'A passionate professional crafting digital experiences that inspire and delight.' }}
+      </p>
+
+      <div class="hero-actions" data-aos="fade-up" data-aos-duration="800" data-aos-delay="420">
+        <span class="magnetic-wrap">
+          <a @click="scrollTo('works')" class="btn-glow">
+            <i class="fas fa-eye"></i> View My Work
+          </a>
+        </span>
+        <span class="magnetic-wrap">
+          <a @click="scrollTo('contact')" class="btn-outline">
+            Get In Touch
+          </a>
+        </span>
+      </div>
+
+      <div class="hero-stats" data-aos="fade-up" data-aos-duration="800" data-aos-delay="540">
+        <div class="hstat">
+          <strong><span data-count="20" data-suffix="+">20+</span></strong>
+          <span>Projects</span>
+        </div>
+        <div class="hstat-divider"></div>
+        <div class="hstat">
+          <strong><span data-count="15" data-suffix="+">15+</span></strong>
+          <span>Clients</span>
+        </div>
+        <div class="hstat-divider"></div>
+        <div class="hstat">
+          <strong><span data-count="5" data-suffix="+">5+</span></strong>
+          <span>Years</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual" data-aos="fade-left" data-aos-duration="1100" data-aos-delay="250">
+      <div class="avatar-frame">
+        <div class="avatar-rings">
+          <div class="ring ring-1"></div>
+          <div class="ring ring-2"></div>
+          <div class="ring ring-3"></div>
+        </div>
+        <div class="avatar-img-wrap">
+          <img v-if="data.photo" :src="data.photo" alt="Profile photo" class="avatar-img"/>
+          <div v-else class="avatar-initials">{{ initials }}</div>
+        </div>
+        <div class="avatar-badge">
+          <i class="fas fa-circle-check"></i>
+          <span>{{ data.status || 'Open to work' }}</span>
+        </div>
+        <!-- Floating info cards -->
+        <div class="hero-float-card card-a">
+          <div class="fc-label">Projects Done</div>
+          <div class="fc-val">{{ data.projects || '20+' }}</div>
+          <div class="fc-sub">and counting…</div>
+        </div>
+        <div class="hero-float-card card-b">
+          <div class="fc-label">Client Rating</div>
+          <div class="fc-val">5.0 ★</div>
+          <div class="fc-sub">Upwork / Fiverr</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint" data-aos="fade-up" data-aos-delay="900">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       MARQUEE TECH STACK TICKER
+  ══════════════════════════════════════════ -->
+  <div class="marquee-section">
+    <div class="marquee-track" id="marquee-track">
+      <!-- Items duplicated in JS for infinite scroll -->
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ABOUT
+  ══════════════════════════════════════════ -->
+  <section id="about" class="section about-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">About Me</span>
+        <h2 class="section-title">Background &amp; <em>Experience</em></h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-text-col" data-aos="fade-right" data-aos-duration="900">
+          <p class="about-body">{{ data.about || 'Write a compelling summary of your professional background, skills, and experience. This is where you connect with potential clients and employers on a human level — let your personality shine.' }}</p>
+          <div class="skills-tags" v-if="data.skills && data.skills.length">
+            <span class="skill-tag" v-for="s in data.skills" :key="s">{{ s }}</span>
+          </div>
+          <a @click="scrollTo('contact')" class="btn-text-arrow">
+            Let's collaborate <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+        <div class="about-cards-col" data-aos="fade-left" data-aos-duration="900" data-aos-delay="150">
+          <div class="about-stat-card" v-for="(st, i) in statCards" :key="i">
+            <div class="asc-icon"><i :class="st.icon"></i></div>
+            <div>
+              <strong><span :data-count="st.rawVal" data-suffix="+">{{ st.value }}</span></strong>
+              <span>{{ st.label }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SERVICES
+  ══════════════════════════════════════════ -->
+  <section id="services" class="section services-section">
+    <div class="services-bg-shape"></div>
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">What I Offer</span>
+        <h2 class="section-title">My <em>Services</em></h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="services-grid">
+        <div
+          class="service-card"
+          v-for="(s, i) in (data.services && data.services.length ? data.services : defaultServices)"
+          :key="i"
+          data-aos="fade-up"
+          :data-aos-delay="i * 100"
+        >
+          <div class="sc-number">{{ String(i+1).padStart(2,'0') }}</div>
+          <div class="sc-icon"><i :class="s.icon || 'fas fa-star'"></i></div>
+          <h3 class="sc-title">{{ s.title }}</h3>
+          <p class="sc-desc">{{ s.desc }}</p>
+          <div class="sc-arrow"><i class="fas fa-arrow-up-right-from-square"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       WORKS
+  ══════════════════════════════════════════ -->
+  <section id="works" class="section works-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Portfolio</span>
+        <h2 class="section-title">Selected <em>Works</em></h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="works-grid">
+        <a
+          v-for="(w, i) in (data.works && data.works.length ? data.works : defaultWorks)"
+          :key="i"
+          :href="w.link || '#'"
+          target="_blank"
+          class="work-card"
+          data-aos="fade-up"
+          :data-aos-delay="i * 100"
+        >
+          <div class="wc-thumb">
+            <img v-if="w.image" :src="w.image" :alt="w.title" class="wc-img"/>
+            <div v-else class="wc-placeholder"><i class="fas fa-laptop-code"></i></div>
+            <div class="wc-overlay"><span>View Project <i class="fas fa-arrow-right"></i></span></div>
+          </div>
+          <div class="wc-body">
+            <span class="wc-tag">{{ w.tag || 'Project' }}</span>
+            <h3 class="wc-title">{{ w.title }}</h3>
+            <p class="wc-desc">{{ w.desc }}</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       IMPORTANT LINKS
+  ══════════════════════════════════════════ -->
+  <section id="links" class="section links-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Find Me Online</span>
+        <h2 class="section-title">Important <em>Links</em></h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="links-flex">
+        <a v-if="data.linkedin" :href="data.linkedin" target="_blank" class="link-card" data-aos="zoom-in" data-aos-delay="0">
+          <i class="fab fa-linkedin"></i><span>LinkedIn</span><em>Professional Network</em>
+        </a>
+        <a v-if="data.upwork" :href="data.upwork" target="_blank" class="link-card" data-aos="zoom-in" data-aos-delay="80">
+          <i class="fas fa-briefcase"></i><span>Upwork</span><em>Hire Me</em>
+        </a>
+        <a v-if="data.github" :href="data.github" target="_blank" class="link-card" data-aos="zoom-in" data-aos-delay="160">
+          <i class="fab fa-github"></i><span>GitHub</span><em>Open Source</em>
+        </a>
+        <a v-if="data.website" :href="data.website" target="_blank" class="link-card" data-aos="zoom-in" data-aos-delay="240">
+          <i class="fas fa-globe"></i><span>Website</span><em>Personal Site</em>
+        </a>
+        <a v-for="(l,i) in (data.customLinks||[])" :key="l.label" :href="l.url" target="_blank" class="link-card" data-aos="zoom-in" :data-aos-delay="(i+4)*80">
+          <i class="fas fa-link"></i><span>{{ l.label }}</span><em>{{ l.url }}</em>
+        </a>
+        <template v-if="!data.linkedin && !data.upwork && !data.github && !data.website">
+          <a href="#" class="link-card" data-aos="zoom-in" data-aos-delay="0"><i class="fab fa-linkedin"></i><span>LinkedIn</span><em>Add URL in dashboard</em></a>
+          <a href="#" class="link-card" data-aos="zoom-in" data-aos-delay="80"><i class="fas fa-briefcase"></i><span>Upwork</span><em>Add URL in dashboard</em></a>
+          <a href="#" class="link-card" data-aos="zoom-in" data-aos-delay="160"><i class="fab fa-github"></i><span>GitHub</span><em>Add URL in dashboard</em></a>
+        </template>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       TESTIMONIALS
+  ══════════════════════════════════════════ -->
+  <section id="testimonials" class="section testimonials-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Client Reviews</span>
+        <h2 class="section-title">What People <em>Say</em></h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="testimonials-grid">
+        <div
+          v-for="(t, i) in (data.testimonials && data.testimonials.length ? data.testimonials : defaultTestimonials)"
+          :key="i"
+          class="testi-card"
+          data-aos="fade-up"
+          :data-aos-delay="i * 120"
+        >
+          <div class="testi-stars">
+            <i v-for="s in 5" :key="s" class="fas fa-star"></i>
+          </div>
+          <p class="testi-text">"{{ t.text }}"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">{{ t.name ? t.name[0] : 'A' }}</div>
+            <div>
+              <div class="testi-name">{{ t.name }}</div>
+              <div class="testi-role">{{ t.role }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       CONTACT
+  ══════════════════════════════════════════ -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <div class="contact-wrap" data-aos="fade-up">
+        <div class="contact-left">
+          <span class="section-label">Get In Touch</span>
+          <h2 class="section-title">Let's Build<br><em>Something Great</em></h2>
+          <div class="section-divider"></div>
+          <p>Have a project in mind? I'd love to hear from you. Send a message and I'll respond as soon as possible.</p>
+          <div class="contact-details">
+            <a v-if="data.email" :href="'mailto:'+data.email" class="contact-row">
+              <div class="cr-icon"><i class="fas fa-envelope"></i></div>
+              <div><strong>Email</strong><span>{{ data.email }}</span></div>
+            </a>
+            <div v-if="data.phone" class="contact-row">
+              <div class="cr-icon"><i class="fas fa-phone"></i></div>
+              <div><strong>Phone</strong><span>{{ data.phone }}</span></div>
+            </div>
+            <div v-if="data.location" class="contact-row">
+              <div class="cr-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div><strong>Location</strong><span>{{ data.location }}</span></div>
+            </div>
+            <div v-if="!data.email && !data.phone" class="contact-row">
+              <div class="cr-icon"><i class="fas fa-envelope"></i></div>
+              <div><strong>Email</strong><span>your@email.com</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-right">
+          <form class="contact-form" @submit.prevent="submitForm">
+            <div class="cf-field">
+              <input v-model="form.name" type="text" placeholder="Your Name" required/>
+            </div>
+            <div class="cf-field">
+              <input v-model="form.email" type="email" placeholder="Your Email" required/>
+            </div>
+            <div class="cf-field">
+              <input v-model="form.subject" type="text" placeholder="Subject"/>
+            </div>
+            <div class="cf-field">
+              <textarea v-model="form.message" placeholder="Your Message" rows="5" required></textarea>
+            </div>
+            <span class="magnetic-wrap" style="display:block">
+              <button type="submit" class="btn-glow full-width" :disabled="formSent">
+                <span v-if="!formSent"><i class="fas fa-paper-plane"></i> Send Message</span>
+                <span v-else><i class="fas fa-check"></i> Message Sent!</span>
+              </button>
+            </span>
+            <p class="form-note">Connect Formspree or EmailJS to receive messages. See README.md.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">{{ data.name || 'Portfolio' }}</span>
+      <span class="footer-copy">© {{ currentYear }} · Crafted with passion</span>
+      <div class="footer-socials">
+        <a v-if="data.linkedin" :href="data.linkedin" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a v-if="data.github"   :href="data.github"   target="_blank"><i class="fab fa-github"></i></a>
+        <a v-if="data.upwork"   :href="data.upwork"   target="_blank"><i class="fas fa-briefcase"></i></a>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- #app -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.global.prod.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

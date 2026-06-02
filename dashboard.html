@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+</head>
+<body>
+<div id="dash-app">
+
+  <!-- ══════════════════════════════════
+       LOGIN SCREEN
+  ══════════════════════════════════ -->
+  <transition name="fade">
+  <div class="login-screen" v-if="!authenticated">
+
+    <!-- Left decorative panel -->
+    <div class="login-left">
+      <div class="login-grid-pattern"></div>
+      <div class="login-left-brand">
+        <div class="llb-icon">P</div>
+        <span class="llb-name">Portfolio CMS</span>
+      </div>
+      <div class="login-left-content">
+        <h2>Manage your<br><em>Portfolio</em><br>with ease.</h2>
+        <p>A clean, powerful dashboard to keep your public profile fresh — services, works, testimonials, links and more.</p>
+      </div>
+      <div class="login-left-footer">© {{ currentYear }} Portfolio CMS · Secure Admin Area</div>
+    </div>
+
+    <!-- Right form panel -->
+    <div class="login-right">
+      <div class="login-box">
+
+        <!-- Normal login -->
+        <template v-if="!showChangePw">
+          <h3>Welcome back</h3>
+          <p>Sign in to manage your portfolio content.</p>
+
+          <transition name="fade">
+            <div class="login-error" v-if="loginError">
+              <i class="fas fa-circle-exclamation"></i> {{ loginError }}
+            </div>
+          </transition>
+
+          <div class="login-field">
+            <label>Username</label>
+            <div class="input-wrap">
+              <i class="fas fa-user"></i>
+              <input
+                v-model="loginForm.username"
+                type="text"
+                placeholder="Enter username"
+                @keyup.enter="doLogin"
+                autocomplete="username"
+              />
+            </div>
+          </div>
+
+          <div class="login-field">
+            <label>Password</label>
+            <div class="input-wrap">
+              <i class="fas fa-lock"></i>
+              <input
+                v-model="loginForm.password"
+                :type="showPassword ? 'text' : 'password'"
+                placeholder="Enter password"
+                @keyup.enter="doLogin"
+                autocomplete="current-password"
+              />
+              <button class="login-toggle-pw" type="button" @click="showPassword=!showPassword" tabindex="-1">
+                <i :class="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+              </button>
+            </div>
+          </div>
+
+          <button class="login-btn" @click="doLogin" :disabled="loginLoading">
+            <span class="spinner" v-if="loginLoading"></span>
+            <i class="fas fa-arrow-right-to-bracket" v-else></i>
+            <span>{{ loginLoading ? 'Signing in…' : 'Sign In' }}</span>
+          </button>
+
+          <div class="login-hint">
+            Default credentials — <code>admin</code> / <code>portfolio2024</code><br>
+            Change these after first login.
+          </div>
+
+          <div class="login-change-pw">
+            <a @click="showChangePw=true">Change password</a>
+          </div>
+        </template>
+
+        <!-- Change password form -->
+        <template v-else>
+          <h3>Change Password</h3>
+          <p>Enter your current password, then set a new one.</p>
+
+          <transition name="fade">
+            <div class="login-error" v-if="pwError">
+              <i class="fas fa-circle-exclamation"></i> {{ pwError }}
+            </div>
+          </transition>
+
+          <div class="login-field">
+            <label>Current Password</label>
+            <div class="input-wrap">
+              <i class="fas fa-lock"></i>
+              <input v-model="pwForm.current" :type="showPassword?'text':'password'" placeholder="Current password"/>
+              <button class="login-toggle-pw" type="button" @click="showPassword=!showPassword"><i :class="showPassword?'fas fa-eye-slash':'fas fa-eye'"></i></button>
+            </div>
+          </div>
+          <div class="login-field">
+            <label>New Password <small>(min 6 characters)</small></label>
+            <div class="input-wrap">
+              <i class="fas fa-key"></i>
+              <input v-model="pwForm.newPw" :type="showPassword?'text':'password'" placeholder="New password"/>
+            </div>
+          </div>
+          <div class="login-field">
+            <label>Confirm New Password</label>
+            <div class="input-wrap">
+              <i class="fas fa-key"></i>
+              <input v-model="pwForm.confirm" :type="showPassword?'text':'password'" placeholder="Confirm new password"/>
+            </div>
+          </div>
+
+          <button class="login-btn" @click="doChangePw">
+            <i class="fas fa-check"></i> Update Password
+          </button>
+
+          <div class="login-change-pw" style="margin-top:1rem">
+            <a @click="showChangePw=false; pwError=''">← Back to login</a>
+          </div>
+        </template>
+
+      </div>
+    </div>
+
+  </div>
+  </transition>
+
+  <!-- ══════════════════════════════════
+       DASHBOARD (authenticated)
+  ══════════════════════════════════ -->
+  <transition name="fade">
+  <div class="dash-layout" v-if="authenticated">
+
+    <!-- SIDEBAR -->
+    <aside :class="['sidebar', {collapsed: sidebarCollapsed}]">
+      <div class="sb-logo">
+        <div class="sb-logo-icon">P</div>
+        <span class="sb-logo-text" v-show="!sidebarCollapsed">Portfolio CMS</span>
+      </div>
+      <button class="sb-collapse-btn" @click="sidebarCollapsed=!sidebarCollapsed" :title="sidebarCollapsed?'Expand':'Collapse'">
+        <i :class="sidebarCollapsed?'fas fa-chevron-right':'fas fa-chevron-left'"></i>
+      </button>
+
+      <nav class="sb-nav">
+        <button
+          v-for="tab in tabs" :key="tab.id"
+          :class="['sb-nav-item', {active: activeTab===tab.id}]"
+          @click="activeTab=tab.id"
+          :title="tab.label"
+        >
+          <i :class="tab.icon"></i>
+          <span v-show="!sidebarCollapsed">{{ tab.label }}</span>
+        </button>
+      </nav>
+
+      <div class="sb-bottom">
+        <a href="index.html" target="_blank" class="sb-preview-btn" title="Preview Portfolio">
+          <i class="fas fa-eye"></i>
+          <span v-show="!sidebarCollapsed">Preview Site</span>
+        </a>
+        <button class="sb-logout-btn" @click="doLogout" title="Sign Out">
+          <i class="fas fa-arrow-right-from-bracket"></i>
+          <span v-show="!sidebarCollapsed">Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="dash-main">
+      <!-- Top bar -->
+      <div class="dash-topbar">
+        <div class="dash-topbar-left">
+          <h1 class="dash-page-title">{{ currentTab.label }}</h1>
+          <p class="dash-page-sub">{{ currentTab.desc }}</p>
+        </div>
+        <div class="dash-topbar-right">
+          <transition name="toast-slide">
+            <div class="toast-msg" v-if="toastVisible">
+              <i class="fas fa-check-circle"></i> {{ toastMsg }}
+            </div>
+          </transition>
+          <div class="dash-user-chip">
+            <i class="fas fa-circle-user"></i>
+            <span>{{ loginForm.username || 'admin' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PROFILE ── -->
+      <div class="dash-panel" v-show="activeTab==='profile'">
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label>Full Name</label>
+            <input v-model="data.name" type="text" placeholder="Jane Doe"/>
+          </div>
+          <div class="form-field">
+            <label>First Name <small>(hero highlight)</small></label>
+            <input v-model="data.firstname" type="text" placeholder="Jane"/>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Hero Tagline</label>
+          <input v-model="data.tagline" type="text" placeholder="A creative developer building beautiful digital experiences."/>
+        </div>
+        <div class="form-field">
+          <label>About Me / Experience Summary</label>
+          <textarea v-model="data.about" rows="6" placeholder="Write a compelling summary of your professional background, skills, and what drives you..."></textarea>
+        </div>
+        <div class="form-grid-3">
+          <div class="form-field">
+            <label>Status Badge</label>
+            <input v-model="data.status" type="text" placeholder="Available for work"/>
+          </div>
+          <div class="form-field">
+            <label>Years Experience</label>
+            <input v-model="data.years" type="text" placeholder="5+"/>
+          </div>
+          <div class="form-field">
+            <label>Profile Photo URL</label>
+            <input v-model="data.photo" type="text" placeholder="https://..."/>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Skills / Technologies <small>(comma-separated)</small></label>
+          <input v-model="skillsInput" type="text" placeholder="Vue.js, React, Node.js, Figma, Python..."/>
+        </div>
+        <div class="form-field" v-if="data.photo">
+          <label>Photo Preview</label>
+          <img :src="data.photo" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid var(--border2);" @error="data.photo=''"/>
+        </div>
+        <button class="btn-save" @click="saveSection('profile')"><i class="fas fa-save"></i> Save Profile</button>
+      </div>
+
+      <!-- ── STATS ── -->
+      <div class="dash-panel" v-show="activeTab==='stats'">
+        <div class="form-grid-3">
+          <div class="form-field">
+            <label>Projects Completed</label>
+            <input v-model="data.projects" type="text" placeholder="20+"/>
+          </div>
+          <div class="form-field">
+            <label>Happy Clients</label>
+            <input v-model="data.clients" type="text" placeholder="15+"/>
+          </div>
+          <div class="form-field">
+            <label>Years Experience</label>
+            <input v-model="data.years" type="text" placeholder="5+"/>
+          </div>
+        </div>
+        <button class="btn-save" @click="saveSection('stats')"><i class="fas fa-save"></i> Save Stats</button>
+      </div>
+
+      <!-- ── SERVICES ── -->
+      <div class="dash-panel" v-show="activeTab==='services'">
+        <p class="panel-hint">Add the services you offer. Use <a href="https://fontawesome.com/icons" target="_blank">FontAwesome</a> icon class names (e.g. <code>fas fa-code</code>).</p>
+        <div class="item-list">
+          <div class="item-card" v-for="(s, i) in data.services" :key="i">
+            <div class="item-card-header">
+              <div class="item-card-num">{{ String(i+1).padStart(2,'0') }}</div>
+              <button class="btn-remove" @click="data.services.splice(i,1)" title="Remove"><i class="fas fa-trash"></i></button>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label>Service Title</label>
+                <input v-model="s.title" type="text" placeholder="Web Development"/>
+              </div>
+              <div class="form-field">
+                <label>Icon Class</label>
+                <div class="icon-input-row">
+                  <div class="icon-preview"><i :class="s.icon || 'fas fa-star'"></i></div>
+                  <input v-model="s.icon" type="text" placeholder="fas fa-code"/>
+                </div>
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Description</label>
+              <textarea v-model="s.desc" rows="2" placeholder="Describe this service..."></textarea>
+            </div>
+          </div>
+        </div>
+        <button class="btn-add" @click="data.services.push({icon:'fas fa-star',title:'',desc:''})">
+          <i class="fas fa-plus"></i> Add Service
+        </button>
+        <button class="btn-save" @click="saveSection('services')"><i class="fas fa-save"></i> Save Services</button>
+      </div>
+
+      <!-- ── WORKS ── -->
+      <div class="dash-panel" v-show="activeTab==='works'">
+        <div class="item-list">
+          <div class="item-card" v-for="(w, i) in data.works" :key="i">
+            <div class="item-card-header">
+              <div class="item-card-num">{{ String(i+1).padStart(2,'0') }}</div>
+              <button class="btn-remove" @click="data.works.splice(i,1)"><i class="fas fa-trash"></i></button>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label>Project Title</label>
+                <input v-model="w.title" type="text" placeholder="Project Name"/>
+              </div>
+              <div class="form-field">
+                <label>Category Tag</label>
+                <input v-model="w.tag" type="text" placeholder="Web App / Mobile / Design"/>
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Description</label>
+              <textarea v-model="w.desc" rows="2" placeholder="Brief description..."></textarea>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label>Project URL</label>
+                <input v-model="w.link" type="text" placeholder="https://..."/>
+              </div>
+              <div class="form-field">
+                <label>Thumbnail Image URL</label>
+                <input v-model="w.image" type="text" placeholder="https://..."/>
+              </div>
+            </div>
+            <img v-if="w.image" :src="w.image" style="height:60px;border-radius:5px;object-fit:cover;margin-top:.5rem;" @error="w.image=''"/>
+          </div>
+        </div>
+        <button class="btn-add" @click="data.works.push({tag:'',title:'',desc:'',link:'',image:''})">
+          <i class="fas fa-plus"></i> Add Work
+        </button>
+        <button class="btn-save" @click="saveSection('works')"><i class="fas fa-save"></i> Save Works</button>
+      </div>
+
+      <!-- ── LINKS ── -->
+      <div class="dash-panel" v-show="activeTab==='links'">
+        <div class="links-preset-grid">
+          <div class="form-field preset-link">
+            <label><i class="fab fa-linkedin"></i> LinkedIn</label>
+            <input v-model="data.linkedin" type="text" placeholder="https://linkedin.com/in/username"/>
+          </div>
+          <div class="form-field preset-link">
+            <label><i class="fas fa-briefcase"></i> Upwork</label>
+            <input v-model="data.upwork" type="text" placeholder="https://upwork.com/freelancers/..."/>
+          </div>
+          <div class="form-field preset-link">
+            <label><i class="fab fa-github"></i> GitHub</label>
+            <input v-model="data.github" type="text" placeholder="https://github.com/username"/>
+          </div>
+          <div class="form-field preset-link">
+            <label><i class="fas fa-globe"></i> Personal Website</label>
+            <input v-model="data.website" type="text" placeholder="https://yourwebsite.com"/>
+          </div>
+        </div>
+        <div class="divider-label">Custom Links</div>
+        <div class="item-list">
+          <div class="item-card compact" v-for="(l, i) in (data.customLinks||[])" :key="i" style="position:relative">
+            <button class="btn-remove inline" @click="data.customLinks.splice(i,1)"><i class="fas fa-trash"></i></button>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label>Label</label>
+                <input v-model="l.label" type="text" placeholder="Behance, Dribbble..."/>
+              </div>
+              <div class="form-field">
+                <label>URL</label>
+                <input v-model="l.url" type="text" placeholder="https://..."/>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="btn-add" @click="() => { if(!data.customLinks) data.customLinks=[]; data.customLinks.push({label:'',url:''}); }">
+          <i class="fas fa-plus"></i> Add Custom Link
+        </button>
+        <button class="btn-save" @click="saveSection('links')"><i class="fas fa-save"></i> Save Links</button>
+      </div>
+
+      <!-- ── CONTACT ── -->
+      <div class="dash-panel" v-show="activeTab==='contact'">
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label>Email Address</label>
+            <input v-model="data.email" type="email" placeholder="your@email.com"/>
+          </div>
+          <div class="form-field">
+            <label>Phone Number</label>
+            <input v-model="data.phone" type="text" placeholder="+1 234 567 890"/>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Location / City</label>
+          <input v-model="data.location" type="text" placeholder="New York, USA"/>
+        </div>
+        <button class="btn-save" @click="saveSection('contact')"><i class="fas fa-save"></i> Save Contact</button>
+      </div>
+
+      <!-- ── TESTIMONIALS ── -->
+      <div class="dash-panel" v-show="activeTab==='testimonials'">
+        <p class="panel-hint">Client testimonials appear in the Reviews section of your public portfolio.</p>
+        <div class="item-list">
+          <div class="item-card" v-for="(t, i) in (data.testimonials||[])" :key="i">
+            <div class="item-card-header">
+              <div class="item-card-num">{{ String(i+1).padStart(2,'0') }}</div>
+              <button class="btn-remove" @click="data.testimonials.splice(i,1)"><i class="fas fa-trash"></i></button>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label>Client Name</label>
+                <input v-model="t.name" type="text" placeholder="Jane Doe"/>
+              </div>
+              <div class="form-field">
+                <label>Role / Company</label>
+                <input v-model="t.role" type="text" placeholder="CEO, Company Name"/>
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Testimonial</label>
+              <textarea v-model="t.text" rows="3" placeholder="What the client said about your work..."></textarea>
+            </div>
+          </div>
+        </div>
+        <button class="btn-add" @click="() => { if(!data.testimonials) data.testimonials=[]; data.testimonials.push({name:'',role:'',text:''}); }">
+          <i class="fas fa-plus"></i> Add Testimonial
+        </button>
+        <button class="btn-save" @click="saveSection('testimonials')"><i class="fas fa-save"></i> Save Reviews</button>
+      </div>
+
+      <!-- ── SECURITY ── -->
+      <div class="dash-panel" v-show="activeTab==='security'">
+        <p class="panel-hint">Change your dashboard login credentials. You will need to sign in again after saving.</p>
+        <div class="form-field">
+          <label>Username</label>
+          <input v-model="secForm.username" type="text" placeholder="admin"/>
+        </div>
+        <div class="form-field">
+          <label>Current Password</label>
+          <input v-model="secForm.current" type="password" placeholder="Current password" autocomplete="current-password"/>
+        </div>
+        <div class="form-field">
+          <label>New Password <small>(leave blank to keep current)</small></label>
+          <input v-model="secForm.newPw" type="password" placeholder="New password (optional)" autocomplete="new-password"/>
+        </div>
+        <div class="form-field" v-if="secForm.newPw">
+          <label>Confirm New Password</label>
+          <input v-model="secForm.confirm" type="password" placeholder="Confirm new password" autocomplete="new-password"/>
+        </div>
+        <transition name="fade">
+          <div class="login-error" style="margin-bottom:1rem" v-if="secError">
+            <i class="fas fa-circle-exclamation"></i> {{ secError }}
+          </div>
+        </transition>
+        <button class="btn-save" @click="saveCredentials"><i class="fas fa-shield-halved"></i> Update Credentials</button>
+      </div>
+
+    </main>
+  </div>
+  </transition>
+
+</div><!-- #dash-app -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.global.prod.min.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
