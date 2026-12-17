@@ -1,0 +1,131 @@
+{
+  "name": "Adi Fathi Fayyad",
+  "firstname": "Adi",
+  "tagline": "Senior Android Developer | Java & Kotlin | MVVM & Clean Architecture",
+  "about": "I help businesses and entrepreneurs turn ideas into robust, scalable Android applications. With 6+ years of native Android development experience, I build apps that are not only functional today but maintainable and future-ready for tomorrow. My work spans the full development lifecycle — from architecture decisions to polished UI — with a focus on clean, modular code that stands the test of time. I specialize in MVVM architecture, Jetpack Compose, and AI-powered features like chatbots, smart recommendations, and predictive analytics that elevate the user experience beyond the ordinary. Whether you need a complete Android app built from scratch, a performance overhaul, or intelligent features added to an existing product — I deliver solutions that are fast, stable, and aligned with your business goals. Let's build something great together.",
+  "status": "Available for work",
+  "years": "6+",
+  "photo": "",
+  "projects": "7+",
+  "clients": "",
+  "skills": [
+    "Java",
+    "Android",
+    "Kotlin",
+    "C#",
+    "Dart",
+    "Flutter",
+    "Jetpack Compose",
+    "Mobile Development",
+    "MVVM",
+    "Room database",
+    "AI"
+  ],
+  "linkedin": "https://www.linkedin.com/in/adifayyad/",
+  "upwork": "https://www.upwork.com/freelancers/~01fb4747b35caee846",
+  "github": "",
+  "website": "",
+  "email": "adi.f.fayad@gmail.com",
+  "phone": "+972597235572",
+  "location": "Gaza, Palestine",
+  "services": [
+    {
+      "icon": "fas fa-mobile-alt",
+      "title": "Mobile App Development",
+      "desc": "Building Android applications using Java and Kotlin, in addition to cross-platform mobile development for iOS and Android."
+    },
+    {
+      "icon": "fas fa-palette",
+      "title": "UI/UX Design",
+      "desc": "Crafting intuitive interfaces and visually compelling user experiences."
+    },
+    {
+      "icon": "fas fa-chart-line",
+      "title": "Consulting",
+      "desc": "Strategic guidance on digital products and technology decisions."
+    },
+    {
+      "icon": "fa-solid fa-person-chalkboard",
+      "title": "Trainer",
+      "desc": "Mentored students in Android development using Kotlin and Android Studio, creating a hands-on curriculum and guiding project work to build real-world apps"
+    }
+  ],
+  "works": [
+    {
+      "tag": "Mobile",
+      "title": "Now",
+      "desc": "Food orders, delivery and services reservation",
+      "link": "https://play.google.com/store/apps/details?id=com.app.nowuser",
+      "image": "https://i.ibb.co/LDC3B3cs/Screenshot-2026-05-25-220545.png"
+    },
+    {
+      "tag": "Mobile",
+      "title": "Matnookh",
+      "desc": "The Matnookh app provides users with the best solutions to facilitate all their daily transactions with various stores and shops",
+      "link": "https://play.google.com/store/apps/details?id=com.app.yakfek",
+      "image": "https://i.ibb.co/PZzzk1m5/Screenshot-2026-05-25-220836.png"
+    },
+    {
+      "tag": "Mobile",
+      "title": "Peace Booster",
+      "desc": "Uncover the Peace That Was Never Missing",
+      "link": "https://play.google.com/store/apps/details?id=com.alek.peacebooster&hl=en",
+      "image": "https://i.ibb.co/t7nMq22/Screenshot-2026-05-25-221452.png"
+    },
+    {
+      "tag": "Mobile",
+      "title": "Burlington Masjid",
+      "desc": "The Burlington Masjid is located in Burlington, North Carolina. By downloading our app you can stay up to date on the latest at the Masjid from Prayer times to Jumaa times, and from our services to our announcements.",
+      "link": "https://play.google.com/store/apps/details?id=com.app.masajid",
+      "image": ""
+    },
+    {
+      "tag": "Mobile",
+      "title": "Check it by MAS!",
+      "desc": "Check it is an app to help you build good habits & reach your goals.",
+      "link": "https://play.google.com/store/apps/details?id=com.mas.checkit",
+      "image": ""
+    },
+    {
+      "tag": "Mobile",
+      "title": "Bill Business",
+      "desc": "The My Invoicing platform is characterized by facilitating the process of paying bills for any service provider without the need to go to the provider to pay this bill or financial claim.",
+      "link": "https://play.google.com/store/apps/details?id=com.billapp.billbusiness",
+      "image": ""
+    },
+    {
+      "tag": "Mobile",
+      "title": "Tawerni",
+      "desc": "In 2021, the Develop me website was launched, as it became the compass that brought together students and trainers in Palestine under the umbrella of the largest guide for Palestinian trainers.",
+      "link": "https://play.google.com/store/apps/details?id=com.mtc.tawerni",
+      "image": ""
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Moneeb",
+      "role": "Masjid Mobile Application",
+      "text": "You will not find a better Android Developer than Oday! He really has a depth of platform knowledge that is unmatched!"
+    },
+    {
+      "name": "Moneeb",
+      "role": "Mobile Application",
+      "text": "Best Android Developer that I have worked with"
+    },
+    {
+      "name": "Beata",
+      "role": "American Company",
+      "text": "Very professional, expert in the field and always suppresses expectation, and a kind person who cares about his projects."
+    }
+  ],
+  "customLinks": [],
+  "roles": [
+    "Senior Android Developer",
+    "Kotlin & Jetpack Compose",
+    "MVVM & Clean Architecture",
+    "AI-Powered Mobile Apps",
+    "Open for Freelance"
+  ],
+  "rating": "5.0 ★",
+  "ratingSource": "Upwork"
+}

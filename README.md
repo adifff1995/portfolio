@@ -154,7 +154,10 @@ Change in both `index.html` and `dashboard.html` `<head>` sections:
 
 ## 💾 Data Storage
 
-All portfolio data is stored in the browser's `localStorage` under the key `portfolio-data-v2`. 
+**Published data:** `data/portfolio.json` is what every visitor sees. Edit it (or export from the dashboard) and re-upload.
+Optional fields: `roles` (typed hero subtitles), `rating` / `ratingSource` (hero rating card), `formEndpoint` (e.g. a Formspree URL; without it the contact form opens the visitor's mail app).
+
+**Local preview:** dashboard edits are stored in the browser's `localStorage` under the key `portfolio-data-v2`. 
 
 **To migrate data between browsers/devices:** Open the browser console on your dashboard and run:
 ```javascript

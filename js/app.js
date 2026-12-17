@@ -66,21 +66,28 @@ createApp({
       return (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
     },
     statCards() {
-      const parse = v => parseInt((v || '').replace(/\D/g, '')) || 0;
+      const parse = v => parseInt(String(v || '').replace(/\D/g, '')) || 0;
       return [
-        { icon: 'fas fa-briefcase', value: this.data.projects || '20+', rawVal: parse(this.data.projects) || 20, label: 'Projects Completed' },
-        { icon: 'fas fa-users',     value: this.data.clients  || '15+', rawVal: parse(this.data.clients)  || 15, label: 'Happy Clients' },
-        { icon: 'fas fa-calendar',  value: this.data.years    || '5+',  rawVal: parse(this.data.years)    || 5,  label: 'Years Experience' },
-      ];
+        { icon: 'fas fa-briefcase', value: this.data.projects, rawVal: parse(this.data.projects), label: 'Projects Completed', short: 'Projects' },
+        { icon: 'fas fa-users',     value: this.data.clients,  rawVal: parse(this.data.clients),  label: 'Happy Clients',      short: 'Clients' },
+        { icon: 'fas fa-calendar',  value: this.data.years,    rawVal: parse(this.data.years),    label: 'Years Experience',   short: 'Years' },
+      ].filter(c => c.value);  // hide empty stats instead of showing fake numbers
     },
   },
 
   methods: {
-    loadData() {
+    async loadData() {
+      // 1) Published data file (what every visitor sees)
+      try {
+        const res = await fetch('data/portfolio.json', { cache: 'no-cache' });
+        if (res.ok) this.data = { ...DEFAULT_DATA, ...(await res.json()) };
+      } catch(e) {}
+      // 2) Local dashboard edits override it (owner's own browser only)
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) this.data = { ...DEFAULT_DATA, ...JSON.parse(raw) };
+        if (raw) this.data = { ...this.data, ...JSON.parse(raw) };
       } catch(e) {}
+      window.portfolioRoles = this.data.roles;
     },
 
     scrollTo(id) {
@@ -94,8 +101,14 @@ createApp({
     },
 
     submitForm() {
-      // Connect to Formspree: replace fetch URL with your endpoint
-      // fetch('https://formspree.io/f/YOUR_ID', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(this.form) })
+      // No form backend yet: open the visitor's mail app with the message filled in.
+      // To receive messages directly, set "formEndpoint" (e.g. Formspree URL) in data/portfolio.json.
+      if (this.data.formEndpoint) {
+        fetch(this.data.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(this.form) });
+      } else if (this.data.email) {
+        const body = `${this.form.message}\n\n— ${this.form.name} (${this.form.email})`;
+        window.location.href = `mailto:${this.data.email}?subject=${encodeURIComponent(this.form.subject || 'Project inquiry')}&body=${encodeURIComponent(body)}`;
+      }
       this.formSent = true;
       this.form = { name:'', email:'', subject:'', message:'' };
       setTimeout(() => { this.formSent = false; }, 5000);
@@ -124,7 +137,7 @@ createApp({
   },
 
   async mounted() {
-    this.loadData();
+    await this.loadData();
     this.updatePageMeta();
 
     window.addEventListener('scroll', this.onScroll, { passive: true });

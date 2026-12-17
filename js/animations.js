@@ -360,12 +360,13 @@ window.initAnimations = function() {
   // Typed text (hero tagline / roles)
   const typedEl = document.getElementById('typed-roles');
   if (typedEl) {
-    new TypedText(typedEl, [
+    const roles = (window.portfolioRoles && window.portfolioRoles.length) ? window.portfolioRoles : [
       'Full-Stack Developer',
       'UI/UX Designer',
       'Creative Technologist',
       'Problem Solver',
       'Open for Freelance',
-    ], { speed: 75, deleteSpeed: 40, pauseTime: 2000 });
+    ];
+    new TypedText(typedEl, roles, { speed: 75, deleteSpeed: 40, pauseTime: 2000 });
   }
 };

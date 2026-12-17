@@ -99,20 +99,13 @@
       </div>
 
       <div class="hero-stats" data-aos="fade-up" data-aos-duration="800" data-aos-delay="540">
-        <div class="hstat">
-          <strong><span data-count="20" data-suffix="+">20+</span></strong>
-          <span>Projects</span>
-        </div>
-        <div class="hstat-divider"></div>
-        <div class="hstat">
-          <strong><span data-count="15" data-suffix="+">15+</span></strong>
-          <span>Clients</span>
-        </div>
-        <div class="hstat-divider"></div>
-        <div class="hstat">
-          <strong><span data-count="5" data-suffix="+">5+</span></strong>
-          <span>Years</span>
-        </div>
+        <template v-for="(st, i) in statCards" :key="'h'+i">
+          <div class="hstat-divider" v-if="i > 0"></div>
+          <div class="hstat">
+            <strong><span :data-count="st.rawVal" data-suffix="+">{{ st.value }}</span></strong>
+            <span>{{ st.short }}</span>
+          </div>
+        </template>
       </div>
     </div>
 
@@ -134,13 +127,13 @@
         <!-- Floating info cards -->
         <div class="hero-float-card card-a">
           <div class="fc-label">Projects Done</div>
-          <div class="fc-val">{{ data.projects || '20+' }}</div>
+          <div class="fc-val">{{ data.projects || '—' }}</div>
           <div class="fc-sub">and counting…</div>
         </div>
-        <div class="hero-float-card card-b">
+        <div class="hero-float-card card-b" v-if="data.rating">
           <div class="fc-label">Client Rating</div>
-          <div class="fc-val">5.0 ★</div>
-          <div class="fc-sub">Upwork / Fiverr</div>
+          <div class="fc-val">{{ data.rating }}</div>
+          <div class="fc-sub">{{ data.ratingSource }}</div>
         </div>
       </div>
     </div>
@@ -244,7 +237,7 @@
         >
           <div class="wc-thumb">
             <img v-if="w.image" :src="w.image" :alt="w.title" class="wc-img"/>
-            <div v-else class="wc-placeholder"><i class="fas fa-laptop-code"></i></div>
+            <div v-else class="wc-placeholder"><i :class="w.tag === 'Mobile' ? 'fas fa-mobile-screen' : 'fas fa-laptop-code'"></i></div>
             <div class="wc-overlay"><span>View Project <i class="fas fa-arrow-right"></i></span></div>
           </div>
           <div class="wc-body">
@@ -272,7 +265,7 @@
           <i class="fab fa-linkedin"></i><span>LinkedIn</span><em>Professional Network</em>
         </a>
         <a v-if="data.upwork" :href="data.upwork" target="_blank" class="link-card" data-aos="zoom-in" data-aos-delay="80">
-          <i class="fas fa-briefcase"></i><span>Upwork</span><em>Hire Me</em>
+          <i class="fab fa-upwork"></i><span>Upwork</span><em>Hire Me</em>
         </a>
         <a v-if="data.github" :href="data.github" target="_blank" class="link-card" data-aos="zoom-in" data-aos-delay="160">
           <i class="fab fa-github"></i><span>GitHub</span><em>Open Source</em>
@@ -342,10 +335,10 @@
               <div class="cr-icon"><i class="fas fa-envelope"></i></div>
               <div><strong>Email</strong><span>{{ data.email }}</span></div>
             </a>
-            <div v-if="data.phone" class="contact-row">
-              <div class="cr-icon"><i class="fas fa-phone"></i></div>
-              <div><strong>Phone</strong><span>{{ data.phone }}</span></div>
-            </div>
+            <a v-if="data.phone" :href="'https://wa.me/' + data.phone.replace(/\D/g, '')" target="_blank" class="contact-row">
+              <div class="cr-icon"><i class="fab fa-whatsapp"></i></div>
+              <div><strong>WhatsApp</strong><span dir="ltr">{{ data.phone }}</span></div>
+            </a>
             <div v-if="data.location" class="contact-row">
               <div class="cr-icon"><i class="fas fa-map-marker-alt"></i></div>
               <div><strong>Location</strong><span>{{ data.location }}</span></div>
@@ -376,7 +369,6 @@
                 <span v-else><i class="fas fa-check"></i> Message Sent!</span>
               </button>
             </span>
-            <p class="form-note">Connect Formspree or EmailJS to receive messages. See README.md.</p>
           </form>
         </div>
       </div>
