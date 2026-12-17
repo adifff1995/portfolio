@@ -52,6 +52,7 @@ createApp({
       mobileMenu: false,
       form: { name: '', email: '', subject: '', message: '' },
       formSent: false,
+      brokenImages: {},   // project images that failed to load → show placeholder
       currentYear: new Date().getFullYear(),
       defaultServices:     DEFAULT_DATA.services,
       defaultWorks:        DEFAULT_DATA.works,
@@ -73,6 +74,14 @@ createApp({
         { icon: 'fas fa-calendar',  value: this.data.years,    rawVal: parse(this.data.years),    label: 'Years Experience',   short: 'Years' },
       ].filter(c => c.value);  // hide empty stats instead of showing fake numbers
     },
+    // WhatsApp chat link with a short prefilled greeting
+    waLink() {
+      const num = String(this.data.phone || '').replace(/\D/g, '');
+      if (!num) return '';
+      const who = this.data.firstname || (this.data.name || '').split(' ')[0];
+      const msg = 'Hi' + (who ? ' ' + who : '') + ', I saw your portfolio and would like to discuss an app project.';
+      return 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
+    },
   },
 
   methods: {
@@ -82,12 +91,20 @@ createApp({
         const res = await fetch('data/portfolio.json', { cache: 'no-cache' });
         if (res.ok) this.data = { ...DEFAULT_DATA, ...(await res.json()) };
       } catch(e) {}
-      // 2) Local dashboard edits override it (owner's own browser only)
-      try {
+      // 2) Unpublished dashboard edits: only with ?preview in the URL
+      if (new URLSearchParams(location.search).has('preview')) try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) this.data = { ...this.data, ...JSON.parse(raw) };
       } catch(e) {}
       window.portfolioRoles = this.data.roles;
+    },
+
+    // Label the project link by where it goes (Google Play, App Store, web)
+    storeOf(w) {
+      const link = w.link || '';
+      if (link.includes('play.google.com')) return { store: 'Google Play', label: 'View on Google Play', icon: 'fab fa-google-play' };
+      if (link.includes('apps.apple.com'))  return { store: 'App Store',   label: 'View on App Store',   icon: 'fab fa-app-store-ios' };
+      return { store: '', label: 'View Project', icon: 'fas fa-eye' };
     },
 
     scrollTo(id) {
@@ -129,10 +146,24 @@ createApp({
     },
 
     updatePageMeta() {
-      const name = this.data.name || 'Portfolio';
-      document.title = name + ' · Portfolio';
-      const m = document.getElementById('meta-desc');
-      if (m) m.content = this.data.tagline || 'Professional Portfolio';
+      const d = this.data;
+      const role = (d.roles && d.roles[0]) || 'Portfolio';
+      if (d.name) document.title = d.name + ' · ' + role;
+      // The static <meta description> in index.html is the SEO copy; keep it.
+
+      // Keep the schema.org Person block in step with the published data
+      const ld = document.getElementById('ld-person');
+      if (!ld || !d.name) return;
+      try {
+        const person = JSON.parse(ld.textContent);
+        person.name = d.name;
+        person.jobTitle = role;
+        if (d.photo) person.image = new URL(d.photo, location.href).href;
+        if (d.skills && d.skills.length) person.knowsAbout = d.skills;
+        const same = [d.linkedin, d.upwork, d.github, d.website].filter(Boolean);
+        if (same.length) person.sameAs = same;
+        ld.textContent = JSON.stringify(person);
+      } catch (e) { /* keep the static block */ }
     },
   },
 
@@ -142,8 +173,7 @@ createApp({
 
     window.addEventListener('scroll', this.onScroll, { passive: true });
 
-    // Simulate loading screen
-    await new Promise(r => setTimeout(r, 1100));
+    // Hide the loader as soon as the data is in (no artificial delay)
     this.loading = false;
 
     // Wait for Vue to finish rendering

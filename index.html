@@ -3,8 +3,49 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Professional Portfolio" id="meta-desc"/>
-  <title id="page-title">Portfolio</title>
+  <title id="page-title">Adi Fathi Fayyad · Senior Android Developer</title>
+  <meta name="description" id="meta-desc" content="Senior Android Developer with 6+ years in Kotlin, Jetpack Compose &amp; MVVM. I build fast, stable apps from idea to Google Play. Open for freelance work."/>
+  <meta name="author" content="Adi Fathi Fayyad"/>
+  <meta name="robots" content="index, follow"/>
+  <meta name="theme-color" content="#b5652a"/>
+  <!-- Live site address: update here if the site moves to a custom domain -->
+  <link rel="canonical" href="https://www.adifayyad.com/"/>
+
+  <!-- Open Graph (link previews on WhatsApp, LinkedIn, Facebook…) -->
+  <meta property="og:type" content="profile"/>
+  <meta property="og:site_name" content="Adi Fathi Fayyad"/>
+  <meta property="og:title" content="Adi Fathi Fayyad · Senior Android Developer"/>
+  <meta property="og:description" content="I build fast, stable Android apps that users love — from first idea to the Play Store, and beyond. 6+ years, 7+ published apps."/>
+  <meta property="og:url" content="https://www.adifayyad.com/"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="profile:first_name" content="Adi"/>
+  <meta property="profile:last_name" content="Fayyad"/>
+  <!-- TODO: add og:image (1200×630 PNG/JPG, absolute URL) once a photo/cover is ready -->
+
+  <!-- Twitter / X card -->
+  <meta name="twitter:card" content="summary"/>
+  <meta name="twitter:title" content="Adi Fathi Fayyad · Senior Android Developer"/>
+  <meta name="twitter:description" content="I build fast, stable Android apps that users love — from first idea to the Play Store, and beyond."/>
+
+  <!-- Structured data: schema.org Person (refreshed from data/portfolio.json by js/app.js) -->
+  <script type="application/ld+json" id="ld-person">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Adi Fathi Fayyad",
+    "givenName": "Adi",
+    "familyName": "Fayyad",
+    "jobTitle": "Senior Android Developer",
+    "description": "Senior Android Developer with 6+ years in Kotlin, Jetpack Compose and MVVM, building fast, stable apps from idea to Google Play.",
+    "url": "https://www.adifayyad.com/",
+    "address": { "@type": "PostalAddress", "addressLocality": "Gaza", "addressCountry": "PS" },
+    "knowsAbout": ["Android", "Kotlin", "Java", "Jetpack Compose", "MVVM", "Flutter", "Dart", "Room database", "AI"],
+    "sameAs": [
+      "https://www.linkedin.com/in/adifayyad/",
+      "https://www.upwork.com/freelancers/~01fb4747b35caee846"
+    ]
+  }
+  </script>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -25,8 +66,14 @@
   <div class="cursor-dot"></div>
   <div class="cursor-ring"></div>
 
+  <!-- Floating WhatsApp -->
+  <a v-if="waLink" :href="waLink" class="wa-float" target="_blank" rel="noopener"
+     aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
   <!-- Back to Top -->
-  <button id="back-to-top" class="back-to-top" title="Back to top">
+  <button id="back-to-top" class="back-to-top" :class="{ 'above-wa': waLink }" title="Back to top">
     <i class="fas fa-chevron-up"></i>
   </button>
 
@@ -236,14 +283,17 @@
           :data-aos-delay="i * 100"
         >
           <div class="wc-thumb">
-            <img v-if="w.image" :src="w.image" :alt="w.title" class="wc-img"/>
-            <div v-else class="wc-placeholder"><i :class="w.tag === 'Mobile' ? 'fas fa-mobile-screen' : 'fas fa-laptop-code'"></i></div>
-            <div class="wc-overlay"><span>View Project <i class="fas fa-arrow-right"></i></span></div>
+            <img v-if="w.image && !brokenImages[i]" :src="w.image" :alt="w.title" class="wc-img" loading="lazy" @error="brokenImages[i] = true"/>
+            <div v-else class="wc-placeholder">
+              <div class="wc-phone"><span>{{ (w.title || '?').charAt(0) }}</span></div>
+            </div>
+            <div class="wc-overlay"><span><i :class="storeOf(w).icon"></i> {{ storeOf(w).label }} <i class="fas fa-arrow-right"></i></span></div>
           </div>
           <div class="wc-body">
             <span class="wc-tag">{{ w.tag || 'Project' }}</span>
             <h3 class="wc-title">{{ w.title }}</h3>
             <p class="wc-desc">{{ w.desc }}</p>
+            <span class="wc-store" v-if="storeOf(w).store"><i :class="storeOf(w).icon"></i> {{ storeOf(w).store }}</span>
           </div>
         </a>
       </div>
@@ -383,7 +433,7 @@
       <div class="footer-socials">
         <a v-if="data.linkedin" :href="data.linkedin" target="_blank"><i class="fab fa-linkedin"></i></a>
         <a v-if="data.github"   :href="data.github"   target="_blank"><i class="fab fa-github"></i></a>
-        <a v-if="data.upwork"   :href="data.upwork"   target="_blank"><i class="fas fa-briefcase"></i></a>
+        <a v-if="data.upwork"   :href="data.upwork"   target="_blank" aria-label="Upwork"><i class="fab fa-upwork"></i></a>
       </div>
     </div>
   </footer>

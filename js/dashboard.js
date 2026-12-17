@@ -5,6 +5,19 @@
 const STORAGE_KEY  = 'portfolio-data-v2';
 const AUTH_KEY     = 'portfolio-auth-v1';
 const CREDS_KEY    = 'portfolio-creds-v1';
+const GH_KEY       = 'portfolio-github-v1';
+const DATA_PATH    = 'data/portfolio.json';
+
+/* Guess owner/repo from a GitHub Pages URL (user.github.io/repo) */
+function guessRepo() {
+  const host = location.hostname, m = host.match(/^([^.]+)\.github\.io$/);
+  const seg = location.pathname.split('/').filter(Boolean)[0];
+  return { owner: m ? m[1] : 'adifff1995', repo: (m && seg && !seg.endsWith('.html')) ? seg : 'portfolio' };
+}
+
+/* UTF-8 safe base64 (Arabic text, emoji, ★ …) */
+const toB64   = str => btoa(unescape(encodeURIComponent(str)));
+const fromB64 = b64 => decodeURIComponent(escape(atob(b64.replace(/\n/g, ''))));
 
 /* ── default credentials (hashed via simple obfuscation)
    In production use a real backend / bcrypt.
@@ -14,8 +27,9 @@ const DEFAULT_PASS = 'portfolio2024';
 
 const DEFAULT_DATA = {
   name:'', firstname:'', tagline:'', about:'',
-  status:'Available for work', years:'5+', photo:'',
-  projects:'20+', clients:'15+', skills:[],
+  status:'Available for work', years:'', photo:'',
+  projects:'', clients:'', skills:[], roles:[],
+  rating:'', ratingSource:'', formEndpoint:'',
   linkedin:'', upwork:'', github:'', website:'',
   email:'', phone:'', location:'',
   services:[
@@ -41,6 +55,7 @@ const TABS = [
   {id:'links',        label:'Links',        icon:'fas fa-link',               desc:'LinkedIn, Upwork, GitHub and more'},
   {id:'contact',      label:'Contact',      icon:'fas fa-envelope',           desc:'Your contact information'},
   {id:'testimonials', label:'Reviews',      icon:'fas fa-star',               desc:'Client testimonials and reviews'},
+  {id:'publish',      label:'Publish',      icon:'fab fa-github',             desc:'Save changes straight to your live site via GitHub'},
   {id:'security',     label:'Security',     icon:'fas fa-shield-halved',      desc:'Change login credentials'},
 ];
 
@@ -74,15 +89,24 @@ createApp({
       activeTab: 'profile',
       data: { ...DEFAULT_DATA },
       skillsInput: '',
+      rolesInput: '',
+
+      /* GitHub publishing */
+      gh: { owner:'', repo:'', branch:'main', token:'' },
+      ghBusy: false,
+      ghStatus: '',        // last result message shown in the Publish tab
+      hasDraft: false,     // local changes not yet published
       sidebarCollapsed: false,
       toastVisible: false,
       toastMsg: '',
+      toastError: false,
       _toastTimer: null,
       currentYear: new Date().getFullYear(),
     };
   },
 
   computed: {
+    ghReady() { return !!(this.gh.owner && this.gh.repo && this.gh.branch && this.gh.token); },
     currentTab() {
       return this.tabs.find(t => t.id === this.activeTab) || this.tabs[0];
     },
@@ -177,32 +201,139 @@ createApp({
     },
 
     /* ─── DATA ─── */
-    loadData() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) this.data = { ...DEFAULT_DATA, ...JSON.parse(raw) };
-      } catch(e) {}
+    async loadData() {
+      try { Object.assign(this.gh, JSON.parse(localStorage.getItem(GH_KEY) || '{}')); } catch(e) {}
+      const g = guessRepo();
+      if (!this.gh.owner) this.gh.owner = g.owner;
+      if (!this.gh.repo)  this.gh.repo  = g.repo;
+
+      let loaded = null;
+      const draft = localStorage.getItem(STORAGE_KEY);
+      if (draft) {
+        try { loaded = JSON.parse(draft); this.hasDraft = true; } catch(e) {}
+      }
+      if (!loaded && this.ghReady) {
+        try { loaded = (await this.ghGetFile()).json; } catch(e) {}
+      }
+      if (!loaded) {
+        try {
+          const r = await fetch(DATA_PATH, { cache: 'no-cache' });
+          if (r.ok) loaded = await r.json();
+        } catch(e) {}
+      }
+      if (loaded) this.data = { ...DEFAULT_DATA, ...loaded };
       this.skillsInput = (this.data.skills || []).join(', ');
+      this.rolesInput  = (this.data.roles  || []).join(', ');
       /* pre-fill security form username */
       this.getStoredCreds().then(c => { this.secForm.username = c.username; });
     },
 
-    savePortfolioData() {
-      this.data.skills = this.skillsInput.split(',').map(s=>s.trim()).filter(Boolean);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data));
+    collectData() {
+      const list = v => v.split(',').map(x => x.trim()).filter(Boolean);
+      this.data.skills = list(this.skillsInput);
+      this.data.roles  = list(this.rolesInput);
+      return this.data;
     },
 
-    saveSection(section) {
-      this.savePortfolioData();
-      this.showToast(section.charAt(0).toUpperCase() + section.slice(1) + ' saved successfully!');
+    async saveSection(section) {
+      const label = section.charAt(0).toUpperCase() + section.slice(1);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.collectData()));
+      this.hasDraft = true;
+      if (!this.ghReady) {
+        this.showToast(label + ' saved locally — connect GitHub in Publish to go live.');
+        return;
+      }
+      await this.publish('Update ' + section + ' via dashboard');
+    },
+
+    /* ─── GITHUB ─── */
+    ghUrl() {
+      return `https://api.github.com/repos/${encodeURIComponent(this.gh.owner)}/${encodeURIComponent(this.gh.repo)}/contents/${DATA_PATH}`;
+    },
+    ghHeaders() {
+      return { 'Authorization': 'Bearer ' + this.gh.token.trim(), 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+    },
+    async ghError(res) {
+      let msg = '';
+      try { msg = (await res.json()).message || ''; } catch(e) {}
+      if (res.status === 401) return 'Token rejected (expired or wrong).';
+      if (res.status === 403) return 'Token lacks permission — it needs "Contents: Read and write" on this repo.';
+      if (res.status === 404) return 'Repo, branch or file not found — check owner / repo / branch (or the token cannot see this repo).';
+      if (res.status === 409) return 'The file changed on GitHub meanwhile — try again.';
+      return `GitHub error ${res.status}${msg ? ': ' + msg : ''}`;
+    },
+    async ghGetFile() {
+      const res = await fetch(this.ghUrl() + '?ref=' + encodeURIComponent(this.gh.branch) + '&t=' + Date.now(), { headers: this.ghHeaders() });
+      if (res.status === 404) return { sha: null, json: null };
+      if (!res.ok) throw new Error(await this.ghError(res));
+      const f = await res.json();
+      return { sha: f.sha, json: JSON.parse(fromB64(f.content)) };
+    },
+
+    saveGhSettings() {
+      localStorage.setItem(GH_KEY, JSON.stringify(this.gh));
+    },
+
+    async testGitHub() {
+      this.saveGhSettings();
+      this.ghBusy = true; this.ghStatus = '';
+      try {
+        const f = await this.ghGetFile();
+        this.ghStatus = f.sha ? '✓ Connected — found ' + DATA_PATH + ' on branch "' + this.gh.branch + '".'
+                              : '✓ Connected — ' + DATA_PATH + ' does not exist yet; it will be created on first publish.';
+        this.showToast('GitHub connected');
+      } catch(e) {
+        this.ghStatus = '✗ ' + e.message;
+        this.showToast(e.message, true);
+      }
+      this.ghBusy = false;
+    },
+
+    async publish(message) {
+      if (!this.ghReady) { this.showToast('Fill in the GitHub settings first.', true); return; }
+      this.saveGhSettings();
+      this.ghBusy = true;
+      try {
+        const { sha } = await this.ghGetFile();
+        const body = { message: message || 'Update portfolio via dashboard', branch: this.gh.branch,
+                       content: toB64(JSON.stringify(this.collectData(), null, 2) + '\n') };
+        if (sha) body.sha = sha;
+        const res = await fetch(this.ghUrl(), { method: 'PUT', headers: this.ghHeaders(), body: JSON.stringify(body) });
+        if (!res.ok) throw new Error(await this.ghError(res));
+        localStorage.removeItem(STORAGE_KEY);   // published → no local draft left
+        this.hasDraft = false;
+        this.ghStatus = '✓ Published ' + new Date().toLocaleTimeString() + ' — live in about a minute.';
+        this.showToast('Published! Your site updates in about a minute.');
+      } catch(e) {
+        this.ghStatus = '✗ ' + e.message;
+        this.showToast('Saved locally, but publishing failed: ' + e.message, true);
+      }
+      this.ghBusy = false;
+    },
+
+    async discardDraft() {
+      if (!confirm('Discard unpublished changes and reload the live data?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      this.hasDraft = false;
+      this.data = { ...DEFAULT_DATA };
+      await this.loadData();
+      this.showToast('Reloaded the live data.');
+    },
+
+    forgetToken() {
+      this.gh.token = '';
+      this.saveGhSettings();
+      this.ghStatus = '';
+      this.showToast('Token removed from this browser.');
     },
 
     /* ─── TOAST ─── */
-    showToast(msg) {
+    showToast(msg, isError = false) {
       this.toastMsg = msg;
+      this.toastError = isError;
       this.toastVisible = true;
       if (this._toastTimer) clearTimeout(this._toastTimer);
-      this._toastTimer = setTimeout(() => { this.toastVisible = false; }, 3200);
+      this._toastTimer = setTimeout(() => { this.toastVisible = false; }, isError ? 7000 : 3200);
     },
   },
 

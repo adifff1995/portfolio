@@ -4,6 +4,17 @@
 ═══════════════════════════════════════════════ */
 
 /* ────────────────────────────────────────
+   0. DEVICE / MOTION PREFERENCES
+   Custom cursor + particles only for a real mouse
+   and when the visitor has not asked for less motion.
+──────────────────────────────────────── */
+const PREFERS_REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HAS_FINE_POINTER = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const FANCY_EFFECTS = HAS_FINE_POINTER && !PREFERS_REDUCED_MOTION;
+// The class turns on `cursor: none` + the cursor dot/ring in CSS
+if (FANCY_EFFECTS) document.documentElement.classList.add('has-custom-cursor');
+
+/* ────────────────────────────────────────
    1. PARTICLE CANVAS (constellation mesh)
 ──────────────────────────────────────── */
 class ParticleSystem {
@@ -346,16 +357,20 @@ function initSmoothCursor() {
 ──────────────────────────────────────── */
 window.initAnimations = function() {
   initScrollProgress();
-  initSmoothCursor();
   initBackToTop();
   initCounters();
-  initMagneticButtons();
-  initTiltCards();
   initActiveNav();
   initReveal();
 
-  // Particle canvas
-  new ParticleSystem('particle-canvas');
+  if (FANCY_EFFECTS) {
+    initSmoothCursor();
+    initMagneticButtons();
+    initTiltCards();
+    new ParticleSystem('particle-canvas');   // particle canvas
+  } else {
+    const canvas = document.getElementById('particle-canvas');
+    if (canvas) canvas.remove();
+  }
 
   // Typed text (hero tagline / roles)
   const typedEl = document.getElementById('typed-roles');

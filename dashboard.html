@@ -4,6 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Portfolio Dashboard</title>
+  <meta name="robots" content="noindex, nofollow"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
@@ -172,7 +173,7 @@
       </nav>
 
       <div class="sb-bottom">
-        <a href="index.html" target="_blank" class="sb-preview-btn" title="Preview Portfolio">
+        <a :href="hasDraft ? 'index.html?preview' : 'index.html'" target="_blank" class="sb-preview-btn" title="Preview Portfolio">
           <i class="fas fa-eye"></i>
           <span v-show="!sidebarCollapsed">Preview Site</span>
         </a>
@@ -193,8 +194,8 @@
         </div>
         <div class="dash-topbar-right">
           <transition name="toast-slide">
-            <div class="toast-msg" v-if="toastVisible">
-              <i class="fas fa-check-circle"></i> {{ toastMsg }}
+            <div class="toast-msg" :class="{ 'toast-error': toastError }" v-if="toastVisible">
+              <i :class="toastError ? 'fas fa-circle-exclamation' : 'fas fa-check-circle'"></i> {{ toastMsg }}
             </div>
           </transition>
           <div class="dash-user-chip">
@@ -202,6 +203,15 @@
             <span>{{ loginForm.username || 'admin' }}</span>
           </div>
         </div>
+      </div>
+
+      <!-- Unpublished-changes banner -->
+      <div class="draft-banner" v-if="hasDraft">
+        <i class="fas fa-circle-info"></i>
+        <span>You have changes that are not live yet.</span>
+        <button v-if="ghReady" @click="publish()" :disabled="ghBusy"><i class="fas fa-cloud-arrow-up"></i> Publish now</button>
+        <button v-else @click="activeTab='publish'">Connect GitHub</button>
+        <button class="ghost" @click="discardDraft">Discard</button>
       </div>
 
       <!-- ── PROFILE ── -->
@@ -219,6 +229,10 @@
         <div class="form-field">
           <label>Hero Tagline</label>
           <input v-model="data.tagline" type="text" placeholder="A creative developer building beautiful digital experiences."/>
+        </div>
+        <div class="form-field">
+          <label>Typed Roles <small>(comma-separated — animated under your name)</small></label>
+          <input v-model="rolesInput" type="text" placeholder="Senior Android Developer, Kotlin & Jetpack Compose, ..."/>
         </div>
         <div class="form-field">
           <label>About Me / Experience Summary</label>
@@ -265,6 +279,17 @@
             <input v-model="data.years" type="text" placeholder="5+"/>
           </div>
         </div>
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label>Client Rating <small>(hero card — leave empty to hide)</small></label>
+            <input v-model="data.rating" type="text" placeholder="5.0 ★"/>
+          </div>
+          <div class="form-field">
+            <label>Rating Source</label>
+            <input v-model="data.ratingSource" type="text" placeholder="Upwork"/>
+          </div>
+        </div>
+        <p class="panel-hint">Leave a stat empty to hide it on the site.</p>
         <button class="btn-save" @click="saveSection('stats')"><i class="fas fa-save"></i> Save Stats</button>
       </div>
 
@@ -401,6 +426,10 @@
           <label>Location / City</label>
           <input v-model="data.location" type="text" placeholder="New York, USA"/>
         </div>
+        <div class="form-field">
+          <label>Contact Form Endpoint <small>(optional — e.g. https://formspree.io/f/xxxx; empty = opens visitor's email app)</small></label>
+          <input v-model="data.formEndpoint" type="text" placeholder="https://formspree.io/f/..."/>
+        </div>
         <button class="btn-save" @click="saveSection('contact')"><i class="fas fa-save"></i> Save Contact</button>
       </div>
 
@@ -433,6 +462,56 @@
           <i class="fas fa-plus"></i> Add Testimonial
         </button>
         <button class="btn-save" @click="saveSection('testimonials')"><i class="fas fa-save"></i> Save Reviews</button>
+      </div>
+
+      <!-- ── PUBLISH (GitHub) ── -->
+      <div class="dash-panel" v-show="activeTab==='publish'">
+        <p class="panel-hint">
+          Connect your GitHub repo once. After that, every <strong>Save</strong> button writes
+          <code>data/portfolio.json</code> to GitHub and your live site updates in about a minute.
+          The token stays in this browser only.
+        </p>
+        <div class="form-grid-3">
+          <div class="form-field">
+            <label>GitHub Username / Owner</label>
+            <input v-model.trim="gh.owner" type="text" placeholder="adifff1995"/>
+          </div>
+          <div class="form-field">
+            <label>Repository</label>
+            <input v-model.trim="gh.repo" type="text" placeholder="portfolio"/>
+          </div>
+          <div class="form-field">
+            <label>Branch</label>
+            <input v-model.trim="gh.branch" type="text" placeholder="main"/>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Personal Access Token <small>(fine-grained, this repo only, "Contents: Read and write")</small></label>
+          <input v-model.trim="gh.token" type="password" placeholder="github_pat_..." autocomplete="off"/>
+        </div>
+        <div class="gh-status" v-if="ghStatus" :class="{ bad: ghStatus.startsWith('✗') }">{{ ghStatus }}</div>
+        <div class="gh-actions">
+          <button class="btn-save" @click="testGitHub" :disabled="ghBusy || !ghReady">
+            <i :class="ghBusy ? 'fas fa-spinner fa-spin' : 'fas fa-plug'"></i> Save &amp; Test Connection
+          </button>
+          <button class="btn-save" @click="publish()" :disabled="ghBusy || !ghReady">
+            <i class="fas fa-cloud-arrow-up"></i> Publish Everything Now
+          </button>
+          <button class="btn-add" @click="forgetToken" v-if="gh.token">
+            <i class="fas fa-trash"></i> Remove Token
+          </button>
+        </div>
+        <details class="gh-help">
+          <summary>How do I create the token? (2 minutes)</summary>
+          <ol>
+            <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Settings → Fine-grained tokens → Generate new token</a>.</li>
+            <li>Name it "Portfolio dashboard" and pick an expiration (e.g. 1 year).</li>
+            <li><em>Repository access</em> → <strong>Only select repositories</strong> → choose your portfolio repo.</li>
+            <li><em>Permissions</em> → <strong>Contents → Read and write</strong> (nothing else).</li>
+            <li>Generate, copy the token, paste it above, then click <strong>Save &amp; Test Connection</strong>.</li>
+          </ol>
+          <p>Only use this dashboard on your own devices. Anyone with the token can edit this one repo — nothing else.</p>
+        </details>
       </div>
 
       <!-- ── SECURITY ── -->

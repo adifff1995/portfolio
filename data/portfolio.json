@@ -1,7 +1,7 @@
 {
   "name": "Adi Fathi Fayyad",
   "firstname": "Adi",
-  "tagline": "Senior Android Developer | Java & Kotlin | MVVM & Clean Architecture",
+  "tagline": "I build fast, stable Android apps that users love — from first idea to the Play Store, and beyond.",
   "about": "I help businesses and entrepreneurs turn ideas into robust, scalable Android applications. With 6+ years of native Android development experience, I build apps that are not only functional today but maintainable and future-ready for tomorrow. My work spans the full development lifecycle — from architecture decisions to polished UI — with a focus on clean, modular code that stands the test of time. I specialize in MVVM architecture, Jetpack Compose, and AI-powered features like chatbots, smart recommendations, and predictive analytics that elevate the user experience beyond the ordinary. Whether you need a complete Android app built from scratch, a performance overhaul, or intelligent features added to an existing product — I deliver solutions that are fast, stable, and aligned with your business goals. Let's build something great together.",
   "status": "Available for work",
   "years": "6+",
@@ -96,7 +96,7 @@
     {
       "tag": "Mobile",
       "title": "Tawerni",
-      "desc": "In 2021, the Develop me website was launched, as it became the compass that brought together students and trainers in Palestine under the umbrella of the largest guide for Palestinian trainers.",
+      "desc": "Tawerni (by Develop Me) — Palestine's largest directory of trainers and training courses, connecting students with the right trainers and programs.",
       "link": "https://play.google.com/store/apps/details?id=com.mtc.tawerni",
       "image": ""
     }

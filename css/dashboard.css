@@ -383,3 +383,20 @@ body { font-family:var(--sans); background:var(--bg); color:var(--text); min-hei
   .form-grid-2,.form-grid-3,.links-preset-grid { grid-template-columns:1fr; }
   .dash-panel { padding:1.5rem; }
 }
+
+/* ── Publish / GitHub ── */
+.toast-msg.toast-error { background:#fdecea; color:#b3261e; border-color:#f5c2bd; max-width:420px; }
+.draft-banner { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; margin:1.5rem 2.5rem 0; max-width:calc(860px - 5rem); padding:.8rem 1rem; border-radius:10px; background:#fff7e6; border:1px solid #f1d9a6; color:#7a5200; font-size:.9rem; }
+.draft-banner span { flex:1; min-width:180px; }
+.draft-banner button { border:0; border-radius:8px; padding:.45rem .85rem; cursor:pointer; background:#b8691f; color:#fff; font:inherit; font-size:.85rem; }
+.draft-banner button.ghost { background:transparent; color:#7a5200; border:1px solid #e2c48a; }
+.draft-banner button:disabled { opacity:.6; cursor:wait; }
+.gh-actions { display:flex; gap:.75rem; flex-wrap:wrap; align-items:center; }
+.gh-actions .btn-save, .gh-actions .btn-add { margin:0; }
+.gh-status { margin:0 0 1rem; padding:.7rem 1rem; border-radius:8px; background:#e8f5e9; color:#1b5e20; font-size:.88rem; }
+.gh-status.bad { background:#fdecea; color:#b3261e; }
+.gh-help { margin-top:1.5rem; font-size:.9rem; line-height:1.6; }
+.gh-help summary { cursor:pointer; font-weight:500; }
+.gh-help ol { padding-inline-start:1.2rem; margin:.75rem 0; }
+.gh-help code, .panel-hint code { background:rgba(0,0,0,.06); padding:.1rem .35rem; border-radius:4px; }
+@media (max-width:900px){ .draft-banner { margin:1rem 1.5rem 0; max-width:none; } }

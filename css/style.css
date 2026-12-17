@@ -35,10 +35,13 @@ body {
   background: var(--bg);
   color: var(--text);
   overflow-x: hidden;
-  cursor: none;
 }
 
-/* ── CUSTOM CURSOR ── */
+/* ── CUSTOM CURSOR (only with a mouse + motion allowed; see animations.js) ── */
+.cursor-dot, .cursor-ring { display: none; }
+html.has-custom-cursor body { cursor: none; }
+html.has-custom-cursor .cursor-dot,
+html.has-custom-cursor .cursor-ring { display: block; }
 .cursor-dot {
   position: fixed; width: 6px; height: 6px;
   background: var(--accent); border-radius: 50%;
@@ -450,6 +453,23 @@ body {
   text-decoration:none; box-shadow:var(--shadow-sm);
 }
 .back-to-top.visible { opacity:1; transform:translateY(0); }
+.back-to-top.above-wa { bottom:calc(2rem + 68px); right:calc(2rem + 6px); }
+
+/* ── FLOATING WHATSAPP ── */
+.wa-float {
+  position:fixed; bottom:2rem; right:2rem; width:56px; height:56px; border-radius:50%;
+  background:#25D366; color:#fff; font-size:1.75rem; z-index:701;
+  display:flex; align-items:center; justify-content:center; text-decoration:none;
+  box-shadow:0 6px 20px rgba(37,211,102,.35);
+  transition:transform .25s, box-shadow .25s;
+}
+.wa-float:hover { transform:scale(1.08); box-shadow:0 8px 28px rgba(37,211,102,.5); }
+.wa-float:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+@media (max-width:600px) {
+  .wa-float { bottom:1rem; right:1rem; width:52px; height:52px; font-size:1.6rem; }
+  .back-to-top { bottom:1rem; right:1rem; }
+  .back-to-top.above-wa { bottom:calc(1rem + 62px); right:calc(1rem + 4px); }
+}
 .back-to-top:hover { background:var(--accent); color:#fff; box-shadow:0 4px 20px var(--accent-glow); }
 
 /* ── AOS ── */
@@ -481,8 +501,8 @@ body {
   .about-grid { grid-template-columns:1fr; }
   .contact-wrap { grid-template-columns:1fr; gap:3rem; }
   .footer-inner { justify-content:center; text-align:center; }
-  .cursor-dot, .cursor-ring { display:none; }
-  body { cursor:auto; }
+  html.has-custom-cursor .cursor-dot, html.has-custom-cursor .cursor-ring { display:none; }
+  html.has-custom-cursor body { cursor:auto; }
   .works-grid .work-card:first-child { grid-column:span 1; }
   .works-grid .work-card:first-child .wc-thumb { height:200px; }
 }
@@ -496,3 +516,10 @@ body {
   *,*::before,*::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
   .marquee-track { animation:none; }
 }
+
+/* ── Work cards: phone placeholder + store label ── */
+.wc-phone { width:64px; height:118px; border:2px solid var(--text3); border-radius:14px; position:relative; display:flex; align-items:center; justify-content:center; background:var(--bg2, rgba(255,255,255,.5)); transition:transform .4s; }
+.wc-phone::before { content:''; position:absolute; top:7px; left:50%; width:18px; height:3px; margin-left:-9px; border-radius:2px; background:var(--text3); opacity:.6; }
+.wc-phone span { font-family:'Cormorant Garamond', serif; font-style:italic; font-size:2.6rem; color:var(--accent); line-height:1; }
+.work-card:hover .wc-phone { transform:translateY(-4px) rotate(-4deg); }
+.wc-store { display:inline-flex; align-items:center; gap:.4rem; margin-top:.75rem; font-size:.78rem; letter-spacing:.05em; color:var(--accent); }
