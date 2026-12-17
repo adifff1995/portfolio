@@ -45,12 +45,16 @@ const DEFAULT_DATA = {
   ],
   testimonials:[],
   customLinks:[],
+  packages:[],
+  process:[],
 };
 
 const TABS = [
   {id:'profile',      label:'Profile',      icon:'fas fa-user',               desc:'Your name, bio, photo and tagline'},
   {id:'stats',        label:'Stats',        icon:'fas fa-chart-bar',          desc:'Projects, clients and experience numbers'},
   {id:'services',     label:'Services',     icon:'fas fa-concierge-bell',     desc:'Services you offer to clients'},
+  {id:'packages',     label:'Packages',     icon:'fas fa-tags',               desc:'Pricing packages shown on the site'},
+  {id:'process',      label:'Process',      icon:'fas fa-route',              desc:'The steps of how you work'},
   {id:'works',        label:'Works',        icon:'fas fa-briefcase',          desc:'Your portfolio projects'},
   {id:'links',        label:'Links',        icon:'fas fa-link',               desc:'LinkedIn, Upwork, GitHub and more'},
   {id:'contact',      label:'Contact',      icon:'fas fa-envelope',           desc:'Your contact information'},
@@ -232,6 +236,7 @@ createApp({
       const list = v => v.split(',').map(x => x.trim()).filter(Boolean);
       this.data.skills = list(this.skillsInput);
       this.data.roles  = list(this.rolesInput);
+      (this.data.packages || []).forEach(p => { p.features = (p.features || []).map(f => f.trim()).filter(Boolean); });
       return this.data;
     },
 

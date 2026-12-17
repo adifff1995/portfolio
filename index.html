@@ -96,6 +96,7 @@
     <div :class="['nav-links', {open: mobileMenu}]">
       <a @click="scrollTo('works');   mobileMenu=false" data-section="works">Works</a>
       <a @click="scrollTo('services');mobileMenu=false" data-section="services">Services</a>
+      <a v-if="data.packages && data.packages.length" @click="scrollTo('pricing'); mobileMenu=false" data-section="pricing">Pricing</a>
       <a @click="scrollTo('testimonials'); mobileMenu=false" data-section="testimonials">Reviews</a>
       <a @click="scrollTo('about');   mobileMenu=false" data-section="about">About</a>
       <a @click="scrollTo('contact'); mobileMenu=false" data-section="contact">Contact</a>
@@ -268,6 +269,68 @@
   </section>
 
   <!-- ══════════════════════════════════════════
+       PRICING / PACKAGES
+  ══════════════════════════════════════════ -->
+  <section id="pricing" class="section pricing-section" v-if="data.packages && data.packages.length">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Ways to Work Together</span>
+        <h2 class="section-title">Packages &amp; <em>Pricing</em></h2>
+        <div class="section-divider"></div>
+        <p class="section-sub">Clear starting points for the most common projects. Every app is different, so the final quote always follows a short free call.</p>
+      </div>
+      <div class="pricing-grid">
+        <div v-for="(p, i) in data.packages" :key="i"
+             :class="['price-card', { featured: p.featured }]"
+             data-aos="fade-up" :data-aos-delay="i * 100">
+          <span v-if="p.featured" class="pc-badge">Most popular</span>
+          <h3 class="pc-name">{{ p.name }}</h3>
+          <div class="pc-price">
+            <template v-if="p.price">
+              <span class="pc-note">{{ p.priceNote }}</span>
+              <strong>{{ p.price }}</strong>
+            </template>
+            <template v-else>
+              <span class="pc-note">{{ p.priceNote === 'per month' ? 'monthly plan' : 'price' }}</span>
+              <strong class="pc-quote">Custom quote</strong>
+            </template>
+          </div>
+          <p class="pc-desc">{{ p.desc }}</p>
+          <ul class="pc-features">
+            <li v-for="(f, j) in (p.features || []).filter(Boolean)" :key="j"><i class="fas fa-check"></i> {{ f }}</li>
+          </ul>
+          <a :href="packageLink(p)" target="_blank" rel="noopener" class="pc-cta">
+            {{ p.cta || 'Get in touch' }} <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       WORK PROCESS
+  ══════════════════════════════════════════ -->
+  <section id="process" class="section process-section" v-if="data.process && data.process.length">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">How I Work</span>
+        <h2 class="section-title">From Idea to <em>Google Play</em></h2>
+        <div class="section-divider"></div>
+      </div>
+      <ol class="process-grid">
+        <li v-for="(s, i) in data.process" :key="i" class="process-step" data-aos="fade-up" :data-aos-delay="i * 80">
+          <div class="ps-top">
+            <span class="ps-num">{{ String(i + 1).padStart(2, '0') }}</span>
+            <span class="ps-icon"><i :class="s.icon || 'fas fa-circle'"></i></span>
+          </div>
+          <h3 class="ps-title">{{ s.title }}</h3>
+          <p class="ps-desc">{{ s.desc }}</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
        TESTIMONIALS
   ══════════════════════════════════════════ -->
   <section id="testimonials" class="section testimonials-section">
@@ -401,26 +464,28 @@
 
   <!-- ── FOOTER ── -->
   <footer class="footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-id">
-          <span class="footer-brand">{{ data.name || 'Portfolio' }}</span>
-          <span class="footer-role">{{ (data.roles && data.roles[0]) || '' }}<template v-if="data.location"> · {{ data.location }}</template></span>
-        </div>
-        <nav class="footer-nav" aria-label="Footer">
-          <a @click="scrollTo('works')">Works</a>
-          <a @click="scrollTo('services')">Services</a>
-          <a @click="scrollTo('testimonials')">Reviews</a>
-          <a @click="scrollTo('about')">About</a>
-          <a @click="scrollTo('contact')">Contact</a>
-        </nav>
+    <!-- Call to action -->
+    <div class="container footer-cta" v-if="waLink || data.email">
+      <span class="footer-eyebrow">{{ data.status || 'Available for new projects' }}</span>
+      <h2 class="footer-title">Have an app idea?<br><em>Let's build it together.</em></h2>
+      <div class="footer-btns">
+        <a v-if="waLink" :href="waLink" target="_blank" rel="noopener" class="footer-btn footer-btn-primary">
+          <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+        </a>
+        <a v-if="data.email" :href="'mailto:' + data.email" class="footer-btn footer-btn-ghost">
+          <i class="fas fa-envelope"></i> Send an email
+        </a>
+      </div>
+    </div>
+    <!-- Bottom line -->
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span class="footer-brand">{{ data.name || 'Portfolio' }}</span>
+        <span class="footer-copy">© {{ currentYear }} · All rights reserved</span>
         <div class="footer-socials">
           <a v-for="l in profileLinks" :key="l.url" :href="l.url" target="_blank" rel="noopener" :aria-label="l.label" :title="l.label"><i :class="l.icon"></i></a>
           <a v-if="data.email" :href="'mailto:' + data.email" aria-label="Email" title="Email"><i class="fas fa-envelope"></i></a>
         </div>
-      </div>
-      <div class="footer-bottom">
-        <span class="footer-copy">© {{ currentYear }} {{ data.name || '' }}. All rights reserved.</span>
       </div>
     </div>
   </footer>

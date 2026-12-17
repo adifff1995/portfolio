@@ -30,24 +30,24 @@
   "location": "Gaza, Palestine",
   "services": [
     {
-      "icon": "fas fa-mobile-alt",
-      "title": "Mobile App Development",
-      "desc": "Building Android applications using Java and Kotlin, in addition to cross-platform mobile development for iOS and Android."
+      "icon": "fas fa-mobile-screen",
+      "title": "Android App Development",
+      "desc": "Native Android apps in Kotlin and Jetpack Compose, from first idea to the Play Store, built on MVVM and Clean Architecture so they stay easy to grow."
     },
     {
-      "icon": "fas fa-palette",
-      "title": "UI/UX Design",
-      "desc": "Crafting intuitive interfaces and visually compelling user experiences."
+      "icon": "fas fa-wand-magic-sparkles",
+      "title": "AI Features Integration",
+      "desc": "Chatbots, smart recommendations and predictive features that make your app more useful, wired in securely and with costs under control."
     },
     {
-      "icon": "fas fa-chart-line",
-      "title": "Consulting",
-      "desc": "Strategic guidance on digital products and technology decisions."
+      "icon": "fas fa-gauge-high",
+      "title": "App Maintenance & Performance",
+      "desc": "Crash fixes, speed improvements and Android / library updates that keep your app stable, fast and ready for new Android versions."
     },
     {
-      "icon": "fa-solid fa-person-chalkboard",
-      "title": "Trainer",
-      "desc": "Mentored students in Android development using Kotlin and Android Studio, creating a hands-on curriculum and guiding project work to build real-world apps"
+      "icon": "fas fa-chalkboard-user",
+      "title": "Consulting & Training",
+      "desc": "Architecture reviews, technical guidance and hands-on Android training for teams and students, built around real-world projects."
     }
   ],
   "works": [
@@ -127,5 +127,98 @@
     "Open for Freelance"
   ],
   "rating": "5.0 ★",
-  "ratingSource": "Upwork"
+  "ratingSource": "Upwork",
+  "packages": [
+    {
+      "name": "App Audit",
+      "price": "",
+      "priceNote": "fixed price",
+      "featured": false,
+      "desc": "Not sure why your app is slow, crashing or getting bad reviews? I review it end to end and hand you a clear action plan.",
+      "features": [
+        "Code & architecture review",
+        "Performance and crash analysis",
+        "Play Store listing & reviews check",
+        "Written report with prioritised fixes",
+        "Delivered in 3–5 working days"
+      ],
+      "cta": "Book an audit"
+    },
+    {
+      "name": "New App / MVP",
+      "price": "",
+      "priceNote": "starting from",
+      "featured": true,
+      "desc": "From idea to Google Play: a production-ready Android app built with Kotlin and Jetpack Compose.",
+      "features": [
+        "Discovery call & scope document",
+        "Kotlin, Jetpack Compose, MVVM",
+        "API, Firebase & payments integration",
+        "Google Play publishing",
+        "30 days of free fixes after launch"
+      ],
+      "cta": "Start your app"
+    },
+    {
+      "name": "AI Feature Integration",
+      "price": "",
+      "priceNote": "starting from",
+      "featured": false,
+      "desc": "Add a chatbot, smart recommendations or other AI features to the app you already have.",
+      "features": [
+        "Use-case & feasibility review",
+        "Integration with leading AI APIs",
+        "Secure backend for API keys",
+        "Usage & cost monitoring"
+      ],
+      "cta": "Add AI to my app"
+    },
+    {
+      "name": "Monthly Maintenance",
+      "price": "",
+      "priceNote": "per month",
+      "featured": false,
+      "desc": "Keep your app fast, stable and up to date without hiring a full-time developer.",
+      "features": [
+        "Bug fixes & crash monitoring",
+        "Android & library updates",
+        "Small improvements every month",
+        "Priority response on WhatsApp",
+        "Monthly status report"
+      ],
+      "cta": "Keep my app healthy"
+    }
+  ],
+  "process": [
+    {
+      "icon": "fas fa-magnifying-glass",
+      "title": "Discovery",
+      "desc": "We talk through your idea, users and goals, then agree on scope, timeline and budget."
+    },
+    {
+      "icon": "fas fa-pen-ruler",
+      "title": "Design",
+      "desc": "Wireframes and screens you can click through before a single line of code is written."
+    },
+    {
+      "icon": "fas fa-code",
+      "title": "Build",
+      "desc": "Clean Kotlin & Jetpack Compose code, with regular test builds you can install and try."
+    },
+    {
+      "icon": "fas fa-vial",
+      "title": "Test",
+      "desc": "Testing on real devices and Android versions, so your users never meet the bugs."
+    },
+    {
+      "icon": "fab fa-google-play",
+      "title": "Publish",
+      "desc": "Store listing, screenshots and release on Google Play, handled end to end."
+    },
+    {
+      "icon": "fas fa-life-ring",
+      "title": "Support",
+      "desc": "After launch I stay on: fixes, updates and new features as your app grows."
+    }
+  ]
 }

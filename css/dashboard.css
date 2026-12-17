@@ -400,3 +400,7 @@ body { font-family:var(--sans); background:var(--bg); color:var(--text); min-hei
 .gh-help ol { padding-inline-start:1.2rem; margin:.75rem 0; }
 .gh-help code, .panel-hint code { background:rgba(0,0,0,.06); padding:.1rem .35rem; border-radius:4px; }
 @media (max-width:900px){ .draft-banner { margin:1rem 1.5rem 0; max-width:none; } }
+
+/* Checkbox row (Packages: "Most popular") */
+.check-row { display:flex; align-items:center; gap:.5rem; font-size:.85rem; cursor:pointer; margin-top:.25rem; }
+.check-row input { width:16px; height:16px; accent-color:#b5652a; }

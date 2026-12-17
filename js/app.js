@@ -85,6 +85,17 @@ createApp({
         ...(d.customLinks || []).filter(l => l && l.url).map(l => ({ label: l.label || l.url, url: l.url, icon: 'fas fa-link' })),
       ].filter(Boolean);
     },
+    // Contact link for a package: WhatsApp with the package named, else email
+    packageLink() {
+      return (p) => {
+        const who = this.data.firstname || (this.data.name || '').split(' ')[0];
+        const msg = 'Hi' + (who ? ' ' + who : '') + ", I'm interested in the \"" + p.name + '" package. Can we talk?';
+        const num = String(this.data.phone || '').replace(/\D/g, '');
+        if (num) return 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
+        if (this.data.email) return 'mailto:' + this.data.email + '?subject=' + encodeURIComponent(p.name) + '&body=' + encodeURIComponent(msg);
+        return '#contact';
+      };
+    },
     // WhatsApp chat link with a short prefilled greeting
     waLink() {
       const num = String(this.data.phone || '').replace(/\D/g, '');

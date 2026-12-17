@@ -327,6 +327,88 @@
         <button class="btn-save" @click="saveSection('services')"><i class="fas fa-save"></i> Save Services</button>
       </div>
 
+      <!-- ── PACKAGES ── -->
+      <div class="dash-panel" v-show="activeTab==='packages'">
+        <p class="panel-hint">Pricing packages on the site. Leave <b>Price</b> empty to show "Custom quote". The button opens WhatsApp with the package name already in the message.</p>
+        <div class="item-list">
+          <div class="item-card" v-for="(p, i) in data.packages" :key="i">
+            <div class="item-card-header">
+              <div class="item-card-num">{{ String(i+1).padStart(2,'0') }}</div>
+              <button class="btn-remove" @click="data.packages.splice(i,1)" title="Remove"><i class="fas fa-trash"></i></button>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label>Package Name</label>
+                <input v-model="p.name" type="text" placeholder="New App / MVP"/>
+              </div>
+              <div class="form-field">
+                <label>Button Text</label>
+                <input v-model="p.cta" type="text" placeholder="Start your app"/>
+              </div>
+              <div class="form-field">
+                <label>Price</label>
+                <input v-model="p.price" type="text" placeholder="$1,500  (empty = Custom quote)"/>
+              </div>
+              <div class="form-field">
+                <label>Price Note</label>
+                <select v-model="p.priceNote">
+                  <option value="starting from">starting from</option>
+                  <option value="fixed price">fixed price</option>
+                  <option value="per month">per month</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Short Description</label>
+              <textarea v-model="p.desc" rows="2" placeholder="Who it's for and what they get..."></textarea>
+            </div>
+            <div class="form-field">
+              <label>What's Included (one per line)</label>
+              <textarea rows="5" :value="(p.features || []).join('\n')" @input="p.features = $event.target.value.split('\n')" placeholder="Discovery call&#10;Google Play publishing"></textarea>
+            </div>
+            <label class="check-row"><input type="checkbox" v-model="p.featured"/> Highlight as "Most popular"</label>
+          </div>
+        </div>
+        <button class="btn-add" @click="(data.packages = data.packages || []).push({name:'',price:'',priceNote:'starting from',desc:'',features:[],cta:'Get in touch',featured:false})">
+          <i class="fas fa-plus"></i> Add Package
+        </button>
+        <button class="btn-save" @click="saveSection('packages')"><i class="fas fa-save"></i> Save Packages</button>
+      </div>
+
+      <!-- ── PROCESS ── -->
+      <div class="dash-panel" v-show="activeTab==='process'">
+        <p class="panel-hint">The steps shown in "How I Work". Use <a href="https://fontawesome.com/icons" target="_blank">FontAwesome</a> icon class names.</p>
+        <div class="item-list">
+          <div class="item-card" v-for="(s, i) in data.process" :key="i">
+            <div class="item-card-header">
+              <div class="item-card-num">{{ String(i+1).padStart(2,'0') }}</div>
+              <button class="btn-remove" @click="data.process.splice(i,1)" title="Remove"><i class="fas fa-trash"></i></button>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label>Step Title</label>
+                <input v-model="s.title" type="text" placeholder="Discovery"/>
+              </div>
+              <div class="form-field">
+                <label>Icon Class</label>
+                <div class="icon-input-row">
+                  <div class="icon-preview"><i :class="s.icon || 'fas fa-circle'"></i></div>
+                  <input v-model="s.icon" type="text" placeholder="fas fa-magnifying-glass"/>
+                </div>
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Description</label>
+              <textarea v-model="s.desc" rows="2" placeholder="What happens in this step..."></textarea>
+            </div>
+          </div>
+        </div>
+        <button class="btn-add" @click="(data.process = data.process || []).push({icon:'fas fa-circle',title:'',desc:''})">
+          <i class="fas fa-plus"></i> Add Step
+        </button>
+        <button class="btn-save" @click="saveSection('process')"><i class="fas fa-save"></i> Save Process</button>
+      </div>
+
       <!-- ── WORKS ── -->
       <div class="dash-panel" v-show="activeTab==='works'">
         <div class="item-list">
