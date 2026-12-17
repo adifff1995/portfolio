@@ -85,6 +85,10 @@ createApp({
         ...(d.customLinks || []).filter(l => l && l.url).map(l => ({ label: l.label || l.url, url: l.url, icon: 'fas fa-link' })),
       ].filter(Boolean);
     },
+    // Pricing shows only when switched on in the dashboard and packages exist
+    showPricing() {
+      return this.data.showPricing !== false && !!(this.data.packages && this.data.packages.length);
+    },
     // Contact link for a package: WhatsApp with the package named, else email
     packageLink() {
       return (p) => {

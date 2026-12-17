@@ -404,3 +404,4 @@ body { font-family:var(--sans); background:var(--bg); color:var(--text); min-hei
 /* Checkbox row (Packages: "Most popular") */
 .check-row { display:flex; align-items:center; gap:.5rem; font-size:.85rem; cursor:pointer; margin-top:.25rem; }
 .check-row input { width:16px; height:16px; accent-color:#b5652a; }
+.pricing-toggle { font-weight:500; margin:0 0 1rem; }

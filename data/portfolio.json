@@ -220,5 +220,6 @@
       "title": "Support",
       "desc": "After launch I stay on: fixes, updates and new features as your app grows."
     }
-  ]
+  ],
+  "showPricing": false
 }

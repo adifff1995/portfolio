@@ -45,7 +45,7 @@ const DEFAULT_DATA = {
   ],
   testimonials:[],
   customLinks:[],
-  packages:[],
+  packages:[], showPricing:true,
   process:[],
 };
 

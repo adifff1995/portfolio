@@ -96,7 +96,7 @@
     <div :class="['nav-links', {open: mobileMenu}]">
       <a @click="scrollTo('works');   mobileMenu=false" data-section="works">Works</a>
       <a @click="scrollTo('services');mobileMenu=false" data-section="services">Services</a>
-      <a v-if="data.packages && data.packages.length" @click="scrollTo('pricing'); mobileMenu=false" data-section="pricing">Pricing</a>
+      <a v-if="showPricing" @click="scrollTo('pricing'); mobileMenu=false" data-section="pricing">Pricing</a>
       <a @click="scrollTo('testimonials'); mobileMenu=false" data-section="testimonials">Reviews</a>
       <a @click="scrollTo('about');   mobileMenu=false" data-section="about">About</a>
       <a @click="scrollTo('contact'); mobileMenu=false" data-section="contact">Contact</a>
@@ -271,7 +271,7 @@
   <!-- ══════════════════════════════════════════
        PRICING / PACKAGES
   ══════════════════════════════════════════ -->
-  <section id="pricing" class="section pricing-section" v-if="data.packages && data.packages.length">
+  <section id="pricing" class="section pricing-section" v-if="showPricing">
     <div class="container">
       <div class="section-header" data-aos="fade-up">
         <span class="section-label">Ways to Work Together</span>
