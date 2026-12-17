@@ -317,7 +317,7 @@ html.has-custom-cursor .cursor-ring { display: block; }
 .marquee-item strong { color:var(--text2); }
 
 /* ═══════════ ABOUT ═══════════ */
-.about-section { background:var(--surface); border-top:1px solid var(--border); }
+.about-section { background:var(--bg); border-top:1px solid var(--border); }
 .about-grid { display:grid; grid-template-columns:3fr 2fr; gap:4rem; align-items:start; }
 .about-body { font-size:1.05rem; line-height:1.9; color:var(--text2); margin-bottom:1.5rem; }
 .skills-tags { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.5rem 0; }
@@ -379,20 +379,6 @@ html.has-custom-cursor .cursor-ring { display: block; }
 .wc-title { font-size:1rem; font-weight:500; color:var(--text); margin-bottom:.5rem; }
 .wc-desc { font-size:.82rem; line-height:1.7; color:var(--text3); }
 
-/* ═══════════ LINKS ═══════════ */
-.links-section { background:var(--bg2); border-top:1px solid var(--border); }
-.links-flex { display:flex; flex-wrap:wrap; gap:1rem; }
-.link-card {
-  flex:1 1 200px; background:var(--surface); border:1px solid var(--border);
-  border-radius:10px; padding:2rem 1.75rem; text-decoration:none;
-  display:flex; flex-direction:column; gap:.4rem;
-  transition:border-color 0.3s, transform 0.3s, box-shadow 0.3s;
-}
-.link-card:hover { border-color:var(--accent); transform:translateY(-3px); box-shadow:0 12px 40px var(--accent-glow); }
-.link-card i { font-size:1.5rem; color:var(--accent); margin-bottom:.5rem; display:block; }
-.link-card span { font-size:.95rem; font-weight:500; color:var(--text); }
-.link-card em { font-style:normal; font-size:.75rem; color:var(--text3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-
 /* ═══════════ TESTIMONIALS ═══════════ */
 .testimonials-section { border-top:1px solid var(--border); background:var(--surface); }
 .testimonials-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.25rem; }
@@ -416,6 +402,12 @@ html.has-custom-cursor .cursor-ring { display: block; }
 .contact-wrap { display:grid; grid-template-columns:1fr 1.2fr; gap:5rem; align-items:start; }
 .contact-left p { font-size:.95rem; line-height:1.8; color:var(--text2); margin:1.5rem 0 2.5rem; }
 .contact-details { display:flex; flex-direction:column; gap:1.25rem; }
+.contact-profiles { margin-top:2rem; }
+.cp-label { display:block; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--text3); margin-bottom:.75rem; }
+.cp-list { display:flex; flex-wrap:wrap; gap:.6rem; }
+.cp-chip { display:inline-flex; align-items:center; gap:.5rem; padding:.55rem 1rem; border:1px solid var(--border2); border-radius:999px; background:var(--surface); color:var(--text2); font-size:.85rem; text-decoration:none; transition:border-color .2s, color .2s, transform .2s; }
+.cp-chip i { color:var(--accent); }
+.cp-chip:hover { border-color:var(--accent); color:var(--text); transform:translateY(-2px); }
 .contact-row { display:flex; align-items:center; gap:1rem; text-decoration:none; color:var(--text2); transition:color 0.2s; }
 .contact-row:hover { color:var(--accent); }
 .contact-row:hover .cr-icon { border-color:var(--accent); background:var(--accent-dim); }
@@ -434,13 +426,22 @@ html.has-custom-cursor .cursor-ring { display: block; }
 .form-note { font-size:.72rem; color:var(--text3); line-height:1.6; margin-top:.5rem; text-align:center; }
 
 /* ═══════════ FOOTER ═══════════ */
-.footer { background:var(--text); padding:2rem 0; }
-.footer-inner { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
-.footer-brand { font-family:var(--serif); font-size:1.15rem; color:rgba(255,255,255,.6); font-style:italic; }
-.footer-copy { font-size:.78rem; color:rgba(255,255,255,.35); }
-.footer-socials { display:flex; gap:1.25rem; }
-.footer-socials a { color:rgba(255,255,255,.4); font-size:1rem; text-decoration:none; transition:color 0.2s; }
-.footer-socials a:hover { color:var(--accent2); }
+.footer { background:var(--text); padding:3rem 0 2rem; }
+.footer-top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.75rem 2.5rem; padding-bottom:2rem; border-bottom:1px solid rgba(255,255,255,.08); }
+.footer-id { display:flex; flex-direction:column; gap:.3rem; }
+.footer-brand { font-family:var(--serif); font-size:1.5rem; color:#fff; font-style:italic; }
+.footer-role { font-size:.8rem; color:rgba(255,255,255,.5); letter-spacing:.03em; }
+.footer-nav { display:flex; flex-wrap:wrap; gap:.5rem 1.75rem; }
+.footer-nav a { color:rgba(255,255,255,.65); font-size:.85rem; cursor:pointer; text-decoration:none; transition:color .2s; }
+.footer-nav a:hover { color:var(--accent2); }
+.footer-socials { display:flex; gap:.75rem; }
+.footer-socials a { width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,.15); display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.75); font-size:1rem; text-decoration:none; transition:color .2s, border-color .2s, background .2s; }
+.footer-socials a:hover { color:#fff; border-color:var(--accent2); background:var(--accent2); }
+.footer-bottom { padding-top:1.5rem; }
+.footer-copy { font-size:.78rem; color:rgba(255,255,255,.45); }
+/* When the page is not much wider than the container, keep the footer icons
+   clear of the floating WhatsApp / back-to-top buttons in the corner */
+@media (min-width:901px) and (max-width:1340px) { .footer-top { padding-right:80px; } }
 
 /* ── BACK TO TOP ── */
 .back-to-top {
@@ -500,7 +501,11 @@ html.has-custom-cursor .cursor-ring { display: block; }
   .hero-eyebrow, .hero-role-line { justify-content:center; display:flex; }
   .about-grid { grid-template-columns:1fr; }
   .contact-wrap { grid-template-columns:1fr; gap:3rem; }
-  .footer-inner { justify-content:center; text-align:center; }
+  .footer-top { flex-direction:column; text-align:center; }
+  .footer-id { align-items:center; }
+  .footer-nav { justify-content:center; }
+  .footer-bottom { text-align:center; }
+  .footer { padding-bottom:calc(2rem + 64px); } /* keep the WhatsApp button off the footer text */
   html.has-custom-cursor .cursor-dot, html.has-custom-cursor .cursor-ring { display:none; }
   html.has-custom-cursor body { cursor:auto; }
   .works-grid .work-card:first-child { grid-column:span 1; }
@@ -510,7 +515,6 @@ html.has-custom-cursor .cursor-ring { display: block; }
   .section { padding:5rem 0; }
   .section-title { font-size:2rem; }
   .hero-title { font-size:3rem; }
-  .links-flex { flex-direction:column; }
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; }

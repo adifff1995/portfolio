@@ -74,6 +74,17 @@ createApp({
         { icon: 'fas fa-calendar',  value: this.data.years,    rawVal: parse(this.data.years),    label: 'Years Experience',   short: 'Years' },
       ].filter(c => c.value);  // hide empty stats instead of showing fake numbers
     },
+    // Online profiles, shown in Contact and in the footer
+    profileLinks() {
+      const d = this.data;
+      return [
+        d.linkedin && { label: 'LinkedIn', url: d.linkedin, icon: 'fab fa-linkedin' },
+        d.upwork   && { label: 'Upwork',   url: d.upwork,   icon: 'fab fa-upwork' },
+        d.github   && { label: 'GitHub',   url: d.github,   icon: 'fab fa-github' },
+        d.website  && { label: 'Website',  url: d.website,  icon: 'fas fa-globe' },
+        ...(d.customLinks || []).filter(l => l && l.url).map(l => ({ label: l.label || l.url, url: l.url, icon: 'fas fa-link' })),
+      ].filter(Boolean);
+    },
     // WhatsApp chat link with a short prefilled greeting
     waLink() {
       const num = String(this.data.phone || '').replace(/\D/g, '');

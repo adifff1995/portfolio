@@ -94,10 +94,10 @@
       <span></span><span></span><span></span>
     </button>
     <div :class="['nav-links', {open: mobileMenu}]">
-      <a @click="scrollTo('about');   mobileMenu=false" data-section="about">About</a>
-      <a @click="scrollTo('services');mobileMenu=false" data-section="services">Services</a>
       <a @click="scrollTo('works');   mobileMenu=false" data-section="works">Works</a>
+      <a @click="scrollTo('services');mobileMenu=false" data-section="services">Services</a>
       <a @click="scrollTo('testimonials'); mobileMenu=false" data-section="testimonials">Reviews</a>
+      <a @click="scrollTo('about');   mobileMenu=false" data-section="about">About</a>
       <a @click="scrollTo('contact'); mobileMenu=false" data-section="contact">Contact</a>
      <!-- <a class="nav-cta" href="dashboard.html">⚙ Dashboard</a>-->
     </div>
@@ -201,68 +201,6 @@
   </div>
 
   <!-- ══════════════════════════════════════════
-       ABOUT
-  ══════════════════════════════════════════ -->
-  <section id="about" class="section about-section">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-        <span class="section-label">About Me</span>
-        <h2 class="section-title">Background &amp; <em>Experience</em></h2>
-        <div class="section-divider"></div>
-      </div>
-      <div class="about-grid">
-        <div class="about-text-col" data-aos="fade-right" data-aos-duration="900">
-          <p class="about-body">{{ data.about || 'Write a compelling summary of your professional background, skills, and experience. This is where you connect with potential clients and employers on a human level — let your personality shine.' }}</p>
-          <div class="skills-tags" v-if="data.skills && data.skills.length">
-            <span class="skill-tag" v-for="s in data.skills" :key="s">{{ s }}</span>
-          </div>
-          <a @click="scrollTo('contact')" class="btn-text-arrow">
-            Let's collaborate <i class="fas fa-arrow-right"></i>
-          </a>
-        </div>
-        <div class="about-cards-col" data-aos="fade-left" data-aos-duration="900" data-aos-delay="150">
-          <div class="about-stat-card" v-for="(st, i) in statCards" :key="i">
-            <div class="asc-icon"><i :class="st.icon"></i></div>
-            <div>
-              <strong><span :data-count="st.rawVal" data-suffix="+">{{ st.value }}</span></strong>
-              <span>{{ st.label }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════════════
-       SERVICES
-  ══════════════════════════════════════════ -->
-  <section id="services" class="section services-section">
-    <div class="services-bg-shape"></div>
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-        <span class="section-label">What I Offer</span>
-        <h2 class="section-title">My <em>Services</em></h2>
-        <div class="section-divider"></div>
-      </div>
-      <div class="services-grid">
-        <div
-          class="service-card"
-          v-for="(s, i) in (data.services && data.services.length ? data.services : defaultServices)"
-          :key="i"
-          data-aos="fade-up"
-          :data-aos-delay="i * 100"
-        >
-          <div class="sc-number">{{ String(i+1).padStart(2,'0') }}</div>
-          <div class="sc-icon"><i :class="s.icon || 'fas fa-star'"></i></div>
-          <h3 class="sc-title">{{ s.title }}</h3>
-          <p class="sc-desc">{{ s.desc }}</p>
-          <div class="sc-arrow"><i class="fas fa-arrow-up-right-from-square"></i></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════════════
        WORKS
   ══════════════════════════════════════════ -->
   <section id="works" class="section works-section">
@@ -301,36 +239,30 @@
   </section>
 
   <!-- ══════════════════════════════════════════
-       IMPORTANT LINKS
+       SERVICES
   ══════════════════════════════════════════ -->
-  <section id="links" class="section links-section">
+  <section id="services" class="section services-section">
+    <div class="services-bg-shape"></div>
     <div class="container">
       <div class="section-header" data-aos="fade-up">
-        <span class="section-label">Find Me Online</span>
-        <h2 class="section-title">Important <em>Links</em></h2>
+        <span class="section-label">What I Offer</span>
+        <h2 class="section-title">My <em>Services</em></h2>
         <div class="section-divider"></div>
       </div>
-      <div class="links-flex">
-        <a v-if="data.linkedin" :href="data.linkedin" target="_blank" class="link-card" data-aos="zoom-in" data-aos-delay="0">
-          <i class="fab fa-linkedin"></i><span>LinkedIn</span><em>Professional Network</em>
-        </a>
-        <a v-if="data.upwork" :href="data.upwork" target="_blank" class="link-card" data-aos="zoom-in" data-aos-delay="80">
-          <i class="fab fa-upwork"></i><span>Upwork</span><em>Hire Me</em>
-        </a>
-        <a v-if="data.github" :href="data.github" target="_blank" class="link-card" data-aos="zoom-in" data-aos-delay="160">
-          <i class="fab fa-github"></i><span>GitHub</span><em>Open Source</em>
-        </a>
-        <a v-if="data.website" :href="data.website" target="_blank" class="link-card" data-aos="zoom-in" data-aos-delay="240">
-          <i class="fas fa-globe"></i><span>Website</span><em>Personal Site</em>
-        </a>
-        <a v-for="(l,i) in (data.customLinks||[])" :key="l.label" :href="l.url" target="_blank" class="link-card" data-aos="zoom-in" :data-aos-delay="(i+4)*80">
-          <i class="fas fa-link"></i><span>{{ l.label }}</span><em>{{ l.url }}</em>
-        </a>
-        <template v-if="!data.linkedin && !data.upwork && !data.github && !data.website">
-          <a href="#" class="link-card" data-aos="zoom-in" data-aos-delay="0"><i class="fab fa-linkedin"></i><span>LinkedIn</span><em>Add URL in dashboard</em></a>
-          <a href="#" class="link-card" data-aos="zoom-in" data-aos-delay="80"><i class="fas fa-briefcase"></i><span>Upwork</span><em>Add URL in dashboard</em></a>
-          <a href="#" class="link-card" data-aos="zoom-in" data-aos-delay="160"><i class="fab fa-github"></i><span>GitHub</span><em>Add URL in dashboard</em></a>
-        </template>
+      <div class="services-grid">
+        <div
+          class="service-card"
+          v-for="(s, i) in (data.services && data.services.length ? data.services : defaultServices)"
+          :key="i"
+          data-aos="fade-up"
+          :data-aos-delay="i * 100"
+        >
+          <div class="sc-number">{{ String(i+1).padStart(2,'0') }}</div>
+          <div class="sc-icon"><i :class="s.icon || 'fas fa-star'"></i></div>
+          <h3 class="sc-title">{{ s.title }}</h3>
+          <p class="sc-desc">{{ s.desc }}</p>
+          <div class="sc-arrow"><i class="fas fa-arrow-up-right-from-square"></i></div>
+        </div>
       </div>
     </div>
   </section>
@@ -370,6 +302,39 @@
   </section>
 
   <!-- ══════════════════════════════════════════
+       ABOUT
+  ══════════════════════════════════════════ -->
+  <section id="about" class="section about-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">About Me</span>
+        <h2 class="section-title">Background &amp; <em>Experience</em></h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-text-col" data-aos="fade-right" data-aos-duration="900">
+          <p class="about-body">{{ data.about || 'Write a compelling summary of your professional background, skills, and experience. This is where you connect with potential clients and employers on a human level — let your personality shine.' }}</p>
+          <div class="skills-tags" v-if="data.skills && data.skills.length">
+            <span class="skill-tag" v-for="s in data.skills" :key="s">{{ s }}</span>
+          </div>
+          <a @click="scrollTo('contact')" class="btn-text-arrow">
+            Let's collaborate <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+        <div class="about-cards-col" data-aos="fade-left" data-aos-duration="900" data-aos-delay="150">
+          <div class="about-stat-card" v-for="(st, i) in statCards" :key="i">
+            <div class="asc-icon"><i :class="st.icon"></i></div>
+            <div>
+              <strong><span :data-count="st.rawVal" data-suffix="+">{{ st.value }}</span></strong>
+              <span>{{ st.label }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
        CONTACT
   ══════════════════════════════════════════ -->
   <section id="contact" class="section contact-section">
@@ -396,6 +361,15 @@
             <div v-if="!data.email && !data.phone" class="contact-row">
               <div class="cr-icon"><i class="fas fa-envelope"></i></div>
               <div><strong>Email</strong><span>your@email.com</span></div>
+            </div>
+          </div>
+          <!-- Profiles (was the "Important Links" section) -->
+          <div class="contact-profiles" v-if="profileLinks.length">
+            <span class="cp-label">Find me on</span>
+            <div class="cp-list">
+              <a v-for="l in profileLinks" :key="l.url" :href="l.url" target="_blank" rel="noopener" class="cp-chip">
+                <i :class="l.icon"></i> {{ l.label }}
+              </a>
             </div>
           </div>
         </div>
@@ -427,13 +401,26 @@
 
   <!-- ── FOOTER ── -->
   <footer class="footer">
-    <div class="container footer-inner">
-      <span class="footer-brand">{{ data.name || 'Portfolio' }}</span>
-      <span class="footer-copy">© {{ currentYear }} · Crafted with passion</span>
-      <div class="footer-socials">
-        <a v-if="data.linkedin" :href="data.linkedin" target="_blank"><i class="fab fa-linkedin"></i></a>
-        <a v-if="data.github"   :href="data.github"   target="_blank"><i class="fab fa-github"></i></a>
-        <a v-if="data.upwork"   :href="data.upwork"   target="_blank" aria-label="Upwork"><i class="fab fa-upwork"></i></a>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-id">
+          <span class="footer-brand">{{ data.name || 'Portfolio' }}</span>
+          <span class="footer-role">{{ (data.roles && data.roles[0]) || '' }}<template v-if="data.location"> · {{ data.location }}</template></span>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <a @click="scrollTo('works')">Works</a>
+          <a @click="scrollTo('services')">Services</a>
+          <a @click="scrollTo('testimonials')">Reviews</a>
+          <a @click="scrollTo('about')">About</a>
+          <a @click="scrollTo('contact')">Contact</a>
+        </nav>
+        <div class="footer-socials">
+          <a v-for="l in profileLinks" :key="l.url" :href="l.url" target="_blank" rel="noopener" :aria-label="l.label" :title="l.label"><i :class="l.icon"></i></a>
+          <a v-if="data.email" :href="'mailto:' + data.email" aria-label="Email" title="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© {{ currentYear }} {{ data.name || '' }}. All rights reserved.</span>
       </div>
     </div>
   </footer>

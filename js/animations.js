@@ -194,7 +194,7 @@ function initMagneticButtons(selector = '.btn-glow, .btn-outline') {
 /* ────────────────────────────────────────
    4. 3D TILT CARDS
 ──────────────────────────────────────── */
-function initTiltCards(selector = '.service-card, .work-card, .link-card, .testi-card') {
+function initTiltCards(selector = '.service-card, .work-card, .testi-card') {
   document.querySelectorAll(selector).forEach(card => {
     card.addEventListener('mousemove', e => {
       const r = card.getBoundingClientRect();
