@@ -129,12 +129,22 @@ createApp({
       window.portfolioRoles = this.data.roles;
     },
 
-    // Label the project link by where it goes (Google Play, App Store, web)
-    storeOf(w) {
-      const link = w.link || '';
-      if (link.includes('play.google.com')) return { store: 'Google Play', label: 'View on Google Play', icon: 'fab fa-google-play' };
-      if (link.includes('apps.apple.com'))  return { store: 'App Store',   label: 'View on App Store',   icon: 'fab fa-app-store-ios' };
-      return { store: '', label: 'View Project', icon: 'fas fa-eye' };
+    // Store buttons for a work: Google Play and/or App Store (both optional).
+    // An old single "link" still works: it is sorted by where it points.
+    storeLinks(w) {
+      const old = (w.link || '').trim();
+      const play = (w.play || '').trim() || (old.includes('play.google.com') ? old : '');
+      const ios  = (w.appStore || '').trim() || (old.includes('apps.apple.com') ? old : '');
+      const web  = old && old !== '#' && old !== play && old !== ios ? old : '';
+      const out = [];
+      if (play) out.push({ href: play, icon: 'fab fa-google-play', label: 'Google Play' });
+      if (ios)  out.push({ href: ios,  icon: 'fab fa-apple',       label: 'App Store' });
+      if (web)  out.push({ href: web,  icon: 'fas fa-arrow-up-right-from-square', label: 'Website' });
+      return out;
+    },
+    primaryLink(w) {
+      const l = this.storeLinks(w)[0];
+      return l ? l.href : undefined;
     },
 
     scrollTo(id) {

@@ -39,9 +39,9 @@ const DEFAULT_DATA = {
     {icon:'fas fa-chart-line', title:'Consulting',      desc:'Strategic guidance on digital products and technology decisions.'},
   ],
   works:[
-    {tag:'Web App',   title:'Project Alpha', desc:'A SaaS platform for team collaboration.',    link:'#', image:''},
-    {tag:'Mobile',    title:'Project Beta',  desc:'A mobile app for health tracking.',           link:'#', image:''},
-    {tag:'Dashboard', title:'Project Gamma', desc:'Analytics dashboard for e-commerce.',         link:'#', image:''},
+    {tag:'Web App',   title:'Project Alpha', desc:'A SaaS platform for team collaboration.',    play:'', appStore:'', image:''},
+    {tag:'Mobile',    title:'Project Beta',  desc:'A mobile app for health tracking.',           play:'', appStore:'', image:''},
+    {tag:'Dashboard', title:'Project Gamma', desc:'Analytics dashboard for e-commerce.',         play:'', appStore:'', image:''},
   ],
   testimonials:[],
   customLinks:[],
@@ -99,6 +99,7 @@ createApp({
       gh: { owner:'', repo:'', branch:'main', token:'' },
       ghBusy: false,
       ghStatus: '',        // last result message shown in the Publish tab
+      badImages: {},       // image URLs whose preview failed to load
       hasDraft: false,     // local changes not yet published
       sidebarCollapsed: false,
       toastVisible: false,
@@ -226,6 +227,13 @@ createApp({
         } catch(e) {}
       }
       if (loaded) this.data = { ...DEFAULT_DATA, ...loaded };
+      /* older data kept one "link" per work: sort it into the Google Play / App Store fields */
+      (this.data.works || []).forEach(w => {
+        const l = (w.link || '').trim();
+        if (l.includes('play.google.com') && !w.play)    { w.play = l; delete w.link; }
+        else if (l.includes('apps.apple.com') && !w.appStore) { w.appStore = l; delete w.link; }
+        else if (!l || l === '#') delete w.link;
+      });
       this.skillsInput = (this.data.skills || []).join(', ');
       this.rolesInput  = (this.data.roles  || []).join(', ');
       /* pre-fill security form username */

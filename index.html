@@ -212,44 +212,46 @@
         <div class="section-divider"></div>
       </div>
       <!-- Featured app: full width -->
-      <a v-if="worksList[0]" :href="worksList[0].link || '#'" target="_blank" rel="noopener" class="work-featured" data-aos="fade-up">
-        <div class="wf-thumb">
+      <article v-if="worksList[0]" class="work-featured" data-aos="fade-up">
+        <a class="wf-thumb" :href="primaryLink(worksList[0])" target="_blank" rel="noopener" :aria-label="worksList[0].title">
           <img v-if="worksList[0].image && !brokenImages[0]" :src="worksList[0].image" :alt="worksList[0].title" @error="brokenImages[0] = true"/>
           <div v-else class="wc-placeholder"><div class="wc-phone"><span>{{ (worksList[0].title || '?').charAt(0) }}</span></div></div>
-        </div>
+        </a>
         <div class="wf-body">
           <span class="wf-label">Featured app</span>
           <h3 class="wf-title">{{ worksList[0].title }}</h3>
           <p class="wf-desc">{{ worksList[0].desc }}</p>
-          <span class="wf-cta"><i :class="storeOf(worksList[0]).icon"></i> {{ storeOf(worksList[0]).label }} <i class="fas fa-arrow-right"></i></span>
+          <div class="wf-ctas" v-if="storeLinks(worksList[0]).length">
+            <a v-for="(s, k) in storeLinks(worksList[0])" :key="s.label" :href="s.href" target="_blank" rel="noopener"
+               class="wf-cta" :class="{ 'wf-cta-ghost': k > 0 }"><i :class="s.icon"></i> {{ s.label }}</a>
+          </div>
         </div>
-      </a>
+      </article>
       <!-- The rest: equal cards, last row centred -->
       <div class="works-grid">
-        <a
+        <article
           v-for="(w, j) in worksList.slice(1)"
           :key="j + 1"
-          :href="w.link || '#'"
-          target="_blank"
-          rel="noopener"
           class="work-card"
           data-aos="fade-up"
           :data-aos-delay="(j % 3) * 100"
         >
-          <div class="wc-thumb">
+          <a class="wc-thumb" :href="primaryLink(w)" target="_blank" rel="noopener" :aria-label="w.title">
             <img v-if="w.image && !brokenImages[j + 1]" :src="w.image" :alt="w.title" class="wc-img" loading="lazy" @error="brokenImages[j + 1] = true"/>
             <div v-else class="wc-placeholder">
               <div class="wc-phone"><span>{{ (w.title || '?').charAt(0) }}</span></div>
             </div>
-            <div class="wc-overlay"><span><i :class="storeOf(w).icon"></i> {{ storeOf(w).label }} <i class="fas fa-arrow-right"></i></span></div>
-          </div>
+            <div class="wc-overlay" v-if="primaryLink(w)"><span>View app <i class="fas fa-arrow-right"></i></span></div>
+          </a>
           <div class="wc-body">
             <span class="wc-tag">{{ w.tag || 'Project' }}</span>
             <h3 class="wc-title">{{ w.title }}</h3>
             <p class="wc-desc">{{ w.desc }}</p>
-            <span class="wc-store" v-if="storeOf(w).store"><i :class="storeOf(w).icon"></i> {{ storeOf(w).store }}</span>
+            <div class="wc-stores" v-if="storeLinks(w).length">
+              <a v-for="s in storeLinks(w)" :key="s.label" :href="s.href" target="_blank" rel="noopener" class="wc-store"><i :class="s.icon"></i> {{ s.label }}</a>
+            </div>
           </div>
-        </a>
+        </article>
       </div>
     </div>
   </section>

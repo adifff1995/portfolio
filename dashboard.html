@@ -434,18 +434,25 @@
             </div>
             <div class="form-grid-2">
               <div class="form-field">
-                <label>Project URL</label>
-                <input v-model="w.link" type="text" placeholder="https://..."/>
+                <label><i class="fab fa-google-play"></i> Google Play link <span style="opacity:.6;font-weight:400;">(optional)</span></label>
+                <input v-model="w.play" type="text" placeholder="https://play.google.com/store/apps/details?id=..."/>
               </div>
               <div class="form-field">
-                <label>Thumbnail Image URL</label>
-                <input v-model="w.image" type="text" placeholder="https://..."/>
+                <label><i class="fab fa-apple"></i> App Store link <span style="opacity:.6;font-weight:400;">(optional)</span></label>
+                <input v-model="w.appStore" type="text" placeholder="https://apps.apple.com/app/..."/>
               </div>
             </div>
-            <img v-if="w.image" :src="w.image" style="height:60px;border-radius:5px;object-fit:cover;margin-top:.5rem;" @error="w.image=''"/>
+            <div class="form-field">
+              <label>Thumbnail Image URL</label>
+              <input v-model="w.image" type="text" placeholder="https://i.ibb.co/... or assets/works/..."/>
+            </div>
+            <img v-if="w.image && !badImages[w.image]" :key="w.image" :src="w.image" style="height:60px;border-radius:5px;object-fit:cover;margin-top:.5rem;" @error="badImages[w.image] = true"/>
+            <small v-else-if="w.image" style="color:#c0392b;display:block;margin-top:.5rem;">
+              <i class="fas fa-triangle-exclamation"></i> This image could not load. Use a direct image link (i.ibb.co/...), not the page link.
+            </small>
           </div>
         </div>
-        <button class="btn-add" @click="data.works.push({tag:'',title:'',desc:'',link:'',image:''})">
+        <button class="btn-add" @click="data.works.push({tag:'',title:'',desc:'',play:'',appStore:'',image:''})">
           <i class="fas fa-plus"></i> Add Work
         </button>
         <button class="btn-save" @click="saveSection('works')"><i class="fas fa-save"></i> Save Works</button>

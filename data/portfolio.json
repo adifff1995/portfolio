@@ -66,63 +66,72 @@
       "tag": "Salon Booking",
       "title": "Shafrah | شفرة",
       "desc": "Book salon appointments in seconds: find nearby salons, compare ratings, prices and staff, and get reminders before your visit.",
-      "link": "https://apps.apple.com/us/app/shafrah-%D8%B4%D9%81%D8%B1%D8%A9/id6451049037",
+      "play": "",
+      "appStore": "https://apps.apple.com/us/app/shafrah-%D8%B4%D9%81%D8%B1%D8%A9/id6451049037",
       "image": "assets/works/shafrah.jpg"
     },
     {
       "tag": "Local Shopping",
       "title": "Matnookh",
       "desc": "One app for everyday shopping: browse local stores and shops, order what you need and manage it all in one place.",
-      "link": "https://play.google.com/store/apps/details?id=com.app.yakfek",
+      "play": "https://play.google.com/store/apps/details?id=com.app.yakfek",
+      "appStore": "",
       "image": "assets/works/matnookh.jpg"
     },
     {
       "tag": "Wellness · AI",
       "title": "Peace Booster",
       "desc": "A mindfulness and reflection app with a guided three-part journey, an AI guide for real-time questions and daily peace messages, in 4 languages.",
-      "link": "https://play.google.com/store/apps/details?id=com.alek.peacebooster&hl=en",
+      "play": "https://play.google.com/store/apps/details?id=com.alek.peacebooster&hl=en",
+      "appStore": "",
       "image": "assets/works/peace-booster.jpg"
     },
     {
       "tag": "Community",
       "title": "Burlington Masjid",
       "desc": "The official app of Burlington Masjid, North Carolina: prayer and Jumuah times, services and announcements in one place.",
-      "link": "https://play.google.com/store/apps/details?id=com.app.masajid",
+      "play": "https://play.google.com/store/apps/details?id=com.app.masajid",
+      "appStore": "",
       "image": "assets/works/burlington-masjid.jpg"
     },
     {
       "tag": "Productivity",
       "title": "Check it by MAS!",
       "desc": "A habit tracker that helps you build good habits, stay consistent and reach your goals.",
-      "link": "https://play.google.com/store/apps/details?id=com.mas.checkit",
+      "play": "https://play.google.com/store/apps/details?id=com.mas.checkit",
+      "appStore": "",
       "image": "assets/works/check-it.jpg"
     },
     {
       "tag": "Fintech",
       "title": "Bill Business",
       "desc": "Pay bills to any provider from your phone: scan a QR code or open a link, pay by card or PayPal, and track every transaction.",
-      "link": "https://play.google.com/store/apps/details?id=com.billapp.billbusiness",
+      "play": "https://play.google.com/store/apps/details?id=com.billapp.billbusiness",
+      "appStore": "",
       "image": "assets/works/bill-business.jpg"
     },
     {
       "tag": "Education",
       "title": "Tawerni",
       "desc": "Palestine's largest directory of trainers and courses, connecting students with the right trainer and program.",
-      "link": "https://play.google.com/store/apps/details?id=com.mtc.tawerni",
+      "play": "https://play.google.com/store/apps/details?id=com.mtc.tawerni",
+      "appStore": "",
       "image": "assets/works/tawerni.jpg"
     },
     {
       "tag": "Food Delivery",
       "title": "Now",
       "desc": "Order food, get it delivered and book services, all from one app.",
-      "link": "https://play.google.com/store/apps/details?id=com.app.nowuser",
+      "play": "https://play.google.com/store/apps/details?id=com.app.nowuser",
+      "appStore": "",
       "image": "assets/works/now.jpg"
     },
     {
       "tag": "Salon Management",
       "title": "Shafrah Business",
       "desc": "The salon owner's app: today's bookings, revenue and team on one screen, with new bookings in a tap.",
-      "link": "https://apps.apple.com/us/app/shafrah-business-%D9%84%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84/id6759796821",
+      "play": "",
+      "appStore": "https://apps.apple.com/us/app/shafrah-business-%D9%84%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84/id6759796821",
       "image": "assets/works/shafrah-business.jpg"
     }
   ],
