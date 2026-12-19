@@ -66,7 +66,7 @@
       "tag": "Salon Booking",
       "title": "Shafrah | شفرة",
       "desc": "Book salon appointments in seconds: find nearby salons, compare ratings, prices and staff, and get reminders before your visit.",
-      "play": "",
+      "play": "https://play.google.com/store/apps/details?id=com.fx.shafrah.co",
       "appStore": "https://apps.apple.com/us/app/shafrah-%D8%B4%D9%81%D8%B1%D8%A9/id6451049037",
       "image": "assets/works/shafrah.jpg"
     },
@@ -130,7 +130,7 @@
       "tag": "Salon Management",
       "title": "Shafrah Business",
       "desc": "The salon owner's app: today's bookings, revenue and team on one screen, with new bookings in a tap.",
-      "play": "",
+      "play": "https://play.google.com/store/apps/details?id=com.shafrah.business",
       "appStore": "https://apps.apple.com/us/app/shafrah-business-%D9%84%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84/id6759796821",
       "image": "assets/works/shafrah-business.jpg"
     }
