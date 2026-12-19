@@ -211,18 +211,33 @@
         <h2 class="section-title">Selected <em>Works</em></h2>
         <div class="section-divider"></div>
       </div>
+      <!-- Featured app: full width -->
+      <a v-if="worksList[0]" :href="worksList[0].link || '#'" target="_blank" rel="noopener" class="work-featured" data-aos="fade-up">
+        <div class="wf-thumb">
+          <img v-if="worksList[0].image && !brokenImages[0]" :src="worksList[0].image" :alt="worksList[0].title" @error="brokenImages[0] = true"/>
+          <div v-else class="wc-placeholder"><div class="wc-phone"><span>{{ (worksList[0].title || '?').charAt(0) }}</span></div></div>
+        </div>
+        <div class="wf-body">
+          <span class="wf-label">Featured app</span>
+          <h3 class="wf-title">{{ worksList[0].title }}</h3>
+          <p class="wf-desc">{{ worksList[0].desc }}</p>
+          <span class="wf-cta"><i :class="storeOf(worksList[0]).icon"></i> {{ storeOf(worksList[0]).label }} <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>
+      <!-- The rest: equal cards, last row centred -->
       <div class="works-grid">
         <a
-          v-for="(w, i) in (data.works && data.works.length ? data.works : defaultWorks)"
-          :key="i"
+          v-for="(w, j) in worksList.slice(1)"
+          :key="j + 1"
           :href="w.link || '#'"
           target="_blank"
+          rel="noopener"
           class="work-card"
           data-aos="fade-up"
-          :data-aos-delay="i * 100"
+          :data-aos-delay="(j % 3) * 100"
         >
           <div class="wc-thumb">
-            <img v-if="w.image && !brokenImages[i]" :src="w.image" :alt="w.title" class="wc-img" loading="lazy" @error="brokenImages[i] = true"/>
+            <img v-if="w.image && !brokenImages[j + 1]" :src="w.image" :alt="w.title" class="wc-img" loading="lazy" @error="brokenImages[j + 1] = true"/>
             <div v-else class="wc-placeholder">
               <div class="wc-phone"><span>{{ (w.title || '?').charAt(0) }}</span></div>
             </div>

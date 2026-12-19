@@ -74,6 +74,10 @@ createApp({
         { icon: 'fas fa-calendar',  value: this.data.years,    rawVal: parse(this.data.years),    label: 'Years Experience',   short: 'Years' },
       ].filter(c => c.value);  // hide empty stats instead of showing fake numbers
     },
+    // Works to show (falls back to the demo list only when there is no data)
+    worksList() {
+      return (this.data.works && this.data.works.length) ? this.data.works : this.defaultWorks;
+    },
     // Online profiles, shown in Contact and in the footer
     profileLinks() {
       const d = this.data;

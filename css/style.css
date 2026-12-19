@@ -359,15 +359,33 @@ html.has-custom-cursor .cursor-ring { display: block; }
 
 /* ═══════════ WORKS ═══════════ */
 .works-section { border-top:1px solid var(--border); }
-.works-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem; }
+/* Featured app: full width, image + text side by side */
+.work-featured { display:grid; grid-template-columns:1.15fr 1fr; align-items:stretch; background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden; text-decoration:none; color:inherit; margin-bottom:1.5rem; transition:border-color .35s, transform .35s, box-shadow .35s; }
+.work-featured:hover { border-color:rgba(181,101,42,.25); transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+.wf-thumb { position:relative; min-height:340px; background:var(--bg3); overflow:hidden; }
+.wf-thumb img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .5s var(--ease); }
+.work-featured:hover .wf-thumb img { transform:scale(1.04); }
+.wf-thumb .wc-placeholder { position:absolute; inset:0; }
+.wf-body { padding:2.5rem; display:flex; flex-direction:column; justify-content:center; }
+.wf-label { font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin-bottom:.9rem; display:flex; align-items:center; gap:.5rem; }
+.wf-label::before { content:''; width:22px; height:1.5px; background:var(--accent); }
+.wf-title { font-family:var(--serif); font-size:2.6rem; font-weight:600; line-height:1.05; margin-bottom:.9rem; }
+.wf-desc { font-size:.95rem; line-height:1.75; color:var(--text2); margin-bottom:1.75rem; max-width:420px; }
+.wf-cta { display:inline-flex; align-items:center; gap:.55rem; align-self:flex-start; padding:.8rem 1.4rem; border-radius:999px; background:var(--accent); color:#fff; font-size:.88rem; font-weight:500; transition:background .2s; }
+.work-featured:hover .wf-cta { background:var(--accent2); }
+/* The rest: equal cards; an incomplete last row is centred */
+.works-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:1.5rem; }
+.works-grid .work-card { flex:0 0 calc((100% - 3rem) / 3); display:flex; flex-direction:column; }
+.works-grid .wc-body { flex:1; display:flex; flex-direction:column; }
+.works-grid .wc-tag { align-self:flex-start; }
+.works-grid .wc-desc { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.works-grid .wc-store { margin-top:auto; padding-top:.75rem; }
 .work-card {
   background:var(--surface); border:1px solid var(--border); border-radius:10px;
   overflow:hidden; text-decoration:none; display:block;
   transition:border-color 0.35s, transform 0.35s, box-shadow 0.35s;
 }
 .work-card:hover { border-color:rgba(181,101,42,.25); transform:translateY(-6px); box-shadow:var(--shadow-lg); }
-.works-grid .work-card:first-child { grid-column:span 2; }
-.works-grid .work-card:first-child .wc-thumb { height:300px; }
 .wc-thumb { height:200px; position:relative; overflow:hidden; background:var(--bg3); }
 .wc-img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s var(--ease); }
 .work-card:hover .wc-img { transform:scale(1.05); }
@@ -512,10 +530,14 @@ html.has-custom-cursor .cursor-ring { display: block; }
   .footer-bottom { padding-bottom:calc(1.4rem + 72px); } /* keep the WhatsApp button off the footer text */
   html.has-custom-cursor .cursor-dot, html.has-custom-cursor .cursor-ring { display:none; }
   html.has-custom-cursor body { cursor:auto; }
-  .works-grid .work-card:first-child { grid-column:span 1; }
-  .works-grid .work-card:first-child .wc-thumb { height:200px; }
+  .work-featured { grid-template-columns:1fr; }
+  .wf-thumb { min-height:230px; }
+  .wf-body { padding:1.75rem 1.5rem; }
+  .wf-title { font-size:2.1rem; }
+  .works-grid .work-card { flex-basis:calc((100% - 1.5rem) / 2); }
 }
 @media (max-width:600px) {
+  .works-grid .work-card { flex-basis:100%; }
   .section { padding:5rem 0; }
   .section-title { font-size:2rem; }
   .hero-title { font-size:3rem; }
