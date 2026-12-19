@@ -142,7 +142,12 @@
       "text": "Very professional, expert in the field and always suppresses expectation, and a kind person who cares about his projects."
     }
   ],
-  "customLinks": [],
+  "customLinks": [
+    {
+      "label": "Motaqal",
+      "url": "https://mostaql.com/u/Adi_Fayyad"
+    }
+  ],
   "packages": [
     {
       "name": "App Audit",
