@@ -6,7 +6,7 @@
   "status": "Available for work",
   "years": "6+",
   "photo": "",
-  "projects": "7+",
+  "projects": "+15",
   "clients": "",
   "skills": [
     "Java",
@@ -21,6 +21,16 @@
     "Room database",
     "AI"
   ],
+  "roles": [
+    "Senior Android Developer",
+    "Kotlin & Jetpack Compose",
+    "MVVM & Clean Architecture",
+    "AI-Powered Mobile Apps",
+    "Open for Freelance"
+  ],
+  "rating": "5.0 ★",
+  "ratingSource": "Upwork",
+  "formEndpoint": "",
   "linkedin": "https://www.linkedin.com/in/adifayyad/",
   "upwork": "https://www.upwork.com/freelancers/~01fb4747b35caee846",
   "github": "",
@@ -53,17 +63,17 @@
   "works": [
     {
       "tag": "Mobile",
-      "title": "Now",
+      "title": "Shafrah | شفرة",
       "desc": "Food orders, delivery and services reservation",
       "link": "https://play.google.com/store/apps/details?id=com.app.nowuser",
-      "image": "https://i.ibb.co/LDC3B3cs/Screenshot-2026-05-25-220545.png"
+      "image": ""
     },
     {
       "tag": "Mobile",
       "title": "Matnookh",
       "desc": "The Matnookh app provides users with the best solutions to facilitate all their daily transactions with various stores and shops",
       "link": "https://play.google.com/store/apps/details?id=com.app.yakfek",
-      "image": "https://i.ibb.co/PZzzk1m5/Screenshot-2026-05-25-220836.png"
+      "image": ""
     },
     {
       "tag": "Mobile",
@@ -77,27 +87,34 @@
       "title": "Burlington Masjid",
       "desc": "The Burlington Masjid is located in Burlington, North Carolina. By downloading our app you can stay up to date on the latest at the Masjid from Prayer times to Jumaa times, and from our services to our announcements.",
       "link": "https://play.google.com/store/apps/details?id=com.app.masajid",
-      "image": ""
+      "image": "https://i.ibb.co/4w2WPR2t/44shots-so.png"
     },
     {
       "tag": "Mobile",
       "title": "Check it by MAS!",
       "desc": "Check it is an app to help you build good habits & reach your goals.",
       "link": "https://play.google.com/store/apps/details?id=com.mas.checkit",
-      "image": ""
+      "image": "https://i.ibb.co/B5F296Pn/721shots-so.png"
     },
     {
       "tag": "Mobile",
       "title": "Bill Business",
       "desc": "The My Invoicing platform is characterized by facilitating the process of paying bills for any service provider without the need to go to the provider to pay this bill or financial claim.",
       "link": "https://play.google.com/store/apps/details?id=com.billapp.billbusiness",
-      "image": ""
+      "image": "https://i.ibb.co/Cp9x9x07/606shots-so.png"
     },
     {
       "tag": "Mobile",
       "title": "Tawerni",
       "desc": "Tawerni (by Develop Me) — Palestine's largest directory of trainers and training courses, connecting students with the right trainers and programs.",
       "link": "https://play.google.com/store/apps/details?id=com.mtc.tawerni",
+      "image": "https://i.ibb.co/Y7cy1Cxg/Screenshot-2026-06-03-123107.png"
+    },
+    {
+      "tag": "Mobile",
+      "title": "Now",
+      "desc": "Food orders, delivery and services reservation",
+      "link": "https://play.google.com/store/apps/details?id=com.app.nowuser",
       "image": ""
     }
   ],
@@ -119,15 +136,6 @@
     }
   ],
   "customLinks": [],
-  "roles": [
-    "Senior Android Developer",
-    "Kotlin & Jetpack Compose",
-    "MVVM & Clean Architecture",
-    "AI-Powered Mobile Apps",
-    "Open for Freelance"
-  ],
-  "rating": "5.0 ★",
-  "ratingSource": "Upwork",
   "packages": [
     {
       "name": "App Audit",
@@ -189,6 +197,7 @@
       "cta": "Keep my app healthy"
     }
   ],
+  "showPricing": false,
   "process": [
     {
       "icon": "fas fa-magnifying-glass",
@@ -220,6 +229,5 @@
       "title": "Support",
       "desc": "After launch I stay on: fixes, updates and new features as your app grows."
     }
-  ],
-  "showPricing": false
+  ]
 }
