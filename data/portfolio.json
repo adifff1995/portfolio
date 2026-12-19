@@ -62,11 +62,11 @@
   ],
   "works": [
     {
-      "tag": "Mobile",
+      "tag": "Mobile & Web",
       "title": "Shafrah | شفرة",
-      "desc": "Food orders, delivery and services reservation",
-      "link": "https://play.google.com/store/apps/details?id=com.app.nowuser",
-      "image": ""
+      "desc": "Book salon appointments in seconds: find nearby salons, compare ratings, prices and staff, and get reminders before your visit.",
+      "link": "https://apps.apple.com/us/app/shafrah-%D8%B4%D9%81%D8%B1%D8%A9/id6451049037",
+      "image": "https://i.ibb.co/rGYppQhf/shafrah-mockup-1.jpg"
     },
     {
       "tag": "Mobile",
@@ -115,7 +115,14 @@
       "title": "Now",
       "desc": "Food orders, delivery and services reservation",
       "link": "https://play.google.com/store/apps/details?id=com.app.nowuser",
-      "image": ""
+      "image": "https://i.ibb.co/5hZfmxCk/Mockuuups-Free-Isometric-i-Phone-Air-Mockup.jpg"
+    },
+    {
+      "tag": "Mobile & Web",
+      "title": "Shafrah Business ",
+      "desc": "Book salon appointments in seconds: find nearby salons, compare ratings, prices and staff, and get reminders before your visit.",
+      "link": "https://apps.apple.com/us/app/shafrah-business-%D9%84%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84/id6759796821",
+      "image": "https://i.ibb.co/FPhQ2YN/shafrah-mockup-2.jpg"
     }
   ],
   "testimonials": [
