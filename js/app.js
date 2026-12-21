@@ -71,6 +71,7 @@ createApp({
       photoBroken: false,
       screenIndex: 0,     // hero phone: which screen is showing
       theme: document.documentElement.getAttribute('data-theme') || 'light',
+      lang: window.LANG || 'en',          // 'ar' on /ar (js/i18n.js)
       currentYear: new Date().getFullYear(),
       defaultServices:     DEFAULT_DATA.services,
       defaultWorks:        DEFAULT_DATA.works,
@@ -79,6 +80,8 @@ createApp({
   },
 
   computed: {
+    // Name shown on the page (Arabic name on /ar when it is filled in)
+    displayName() { return this.L(this.data, 'name') || 'Your Name'; },
     initials() {
       const nm = this.data.name || this.data.firstname || 'YN';
       const parts = nm.trim().split(/\s+/);
@@ -97,10 +100,12 @@ createApp({
       const d = this.data;
       const plus = v => String(v || '').trim().replace(/^\+(.*)$/, '$1+');
       return [
-        d.years && { value: plus(d.years), label: 'years in mobile' },
-        this.worksList.length && d.works && d.works.length && { value: d.works.length, label: 'apps in the stores' },
-        d.projects && { value: plus(d.projects), label: 'projects delivered' },
-        d.rating && { value: String(d.rating).replace(/\s+/g, ''), label: (d.ratingSource ? d.ratingSource + ' ' : '') + 'rating' },
+        d.years && { value: plus(d.years), label: this.t('statYears') },
+        d.works && d.works.length && { value: d.works.length, label: this.t('statApps') },
+        d.projects && { value: plus(d.projects), label: this.t('statProjects') },
+        d.rating && { value: String(d.rating).replace(/\s+/g, ''),
+                      label: this.lang === 'ar' ? this.t('statRating') + (d.ratingSource ? ' ' + d.ratingSource : '')
+                                                : (d.ratingSource ? d.ratingSource + ' ' : '') + this.t('statRating') },
       ].filter(Boolean);
     },
     // Screens that rotate inside the hero phone
@@ -130,25 +135,48 @@ createApp({
     // Contact link for a package: WhatsApp with the package named, else email
     packageLink() {
       return (p) => {
-        const who = this.data.firstname || (this.data.name || '').split(' ')[0];
-        const msg = 'Hi' + (who ? ' ' + who : '') + ", I'm interested in the \"" + p.name + '" package. Can we talk?';
+        const who = this.firstName;
+        const msg = this.t('waHi') + (who ? ' ' + who : '') + this.t('pkgMsg', { p: this.L(p, 'name') });
         const num = String(this.data.phone || '').replace(/\D/g, '');
         if (num) return 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
-        if (this.data.email) return 'mailto:' + this.data.email + '?subject=' + encodeURIComponent(p.name) + '&body=' + encodeURIComponent(msg);
+        if (this.data.email) return 'mailto:' + this.data.email + '?subject=' + encodeURIComponent(this.L(p, 'name')) + '&body=' + encodeURIComponent(msg);
         return '#contact';
       };
+    },
+    // First name for greetings, in the page's language
+    firstName() {
+      if (this.lang === 'ar' && this.data.nameAr) return this.data.nameAr.trim().split(/\s+/)[0];
+      return this.data.firstname || (this.data.name || '').split(' ')[0];
     },
     // WhatsApp chat link with a short prefilled greeting
     waLink() {
       const num = String(this.data.phone || '').replace(/\D/g, '');
       if (!num) return '';
-      const who = this.data.firstname || (this.data.name || '').split(' ')[0];
-      const msg = 'Hi' + (who ? ' ' + who : '') + ', I saw your portfolio and would like to discuss an app project.';
+      const who = this.firstName;
+      const msg = this.t('waHi') + (who ? ' ' + who : '') + this.t('waMsg');
       return 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
     },
   },
 
   methods: {
+    // Fixed page text: t('nav.works'), t('yearsShipping', { n: '6+' })
+    t(key, vars) {
+      const pick = dict => key.split('.').reduce((o, k) => (o == null ? o : o[k]), dict);
+      let v = pick(window.I18N[this.lang]);
+      if (v == null) v = pick(window.I18N.en);
+      if (v == null) return key;
+      if (vars && typeof v === 'string') v = v.replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? vars[k] : m));
+      return v;
+    },
+    // Text from the data: on /ar use the Arabic field (fieldAr) when it is filled in
+    L(obj, field) {
+      if (!obj) return '';
+      if (this.lang === 'ar') {
+        const ar = obj[field + 'Ar'];
+        if (Array.isArray(ar) ? ar.filter(Boolean).length : (ar && String(ar).trim())) return ar;
+      }
+      return obj[field];
+    },
     async loadData() {
       // 1) Published data file (what every visitor sees)
       try {
@@ -160,7 +188,7 @@ createApp({
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) this.data = { ...this.data, ...JSON.parse(raw) };
       } catch(e) {}
-      window.portfolioRoles = this.data.roles;
+      window.portfolioRoles = (this.L(this.data, 'roles') || []).filter(Boolean);
     },
 
     // Store buttons for a work: Google Play and/or App Store (both optional).
@@ -173,7 +201,7 @@ createApp({
       const out = [];
       if (play) out.push({ href: play, icon: 'fab fa-google-play', label: 'Google Play' });
       if (ios)  out.push({ href: ios,  icon: 'fab fa-apple',       label: 'App Store' });
-      if (web)  out.push({ href: web,  icon: 'fas fa-arrow-up-right-from-square', label: 'Website' });
+      if (web)  out.push({ href: web,  icon: 'fas fa-arrow-up-right-from-square', label: this.t('website') });
       return out;
     },
     // Platform tags for a work, from the store links it has
@@ -225,7 +253,7 @@ createApp({
         fetch(this.data.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(this.form) });
       } else if (this.data.email) {
         const body = `${this.form.message}\n\n— ${this.form.name} (${this.form.email})`;
-        window.location.href = `mailto:${this.data.email}?subject=${encodeURIComponent(this.form.subject || 'Project inquiry')}&body=${encodeURIComponent(body)}`;
+        window.location.href = `mailto:${this.data.email}?subject=${encodeURIComponent(this.form.subject || this.t('defaultSubject'))}&body=${encodeURIComponent(body)}`;
       }
       this.formSent = true;
       this.form = { name:'', email:'', subject:'', message:'' };
@@ -246,7 +274,9 @@ createApp({
     updatePageMeta() {
       const d = this.data;
       const role = (d.roles && d.roles[0]) || 'Portfolio';
-      if (d.name) document.title = d.name + ' · ' + role;
+      const roles = this.L(d, 'roles');
+      const shownRole = (roles && roles[0]) || role;
+      if (d.name) document.title = this.displayName + ' · ' + shownRole;
       // The static <meta description> in index.html is the SEO copy; keep it.
 
       // Keep the schema.org Person block in step with the published data

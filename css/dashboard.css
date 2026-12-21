@@ -405,3 +405,7 @@ body { font-family:var(--sans); background:var(--bg); color:var(--text); min-hei
 .check-row { display:flex; align-items:center; gap:.5rem; font-size:.85rem; cursor:pointer; margin-top:.25rem; }
 .check-row input { width:16px; height:16px; accent-color:#b5652a; }
 .pricing-toggle { font-weight:500; margin:0 0 1rem; }
+
+/* Arabic fields (shown on the /ar page) */
+.ar-badge { display:inline-block; margin-inline-start:.35rem; padding:.05rem .4rem; border-radius:4px; background:#eef2ff; color:#4338ca !important; font-weight:600 !important; }
+[dir="rtl"]::placeholder { text-align:right; }

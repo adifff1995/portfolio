@@ -9,7 +9,11 @@
   <meta name="robots" content="index, follow"/>
   <meta name="theme-color" content="#f8fafc"/>
   <!-- Live site address: update here if the site moves to a custom domain -->
-  <link rel="canonical" href="https://www.adifayyad.com/"/>
+  <link rel="canonical" id="canonical" href="https://www.adifayyad.com/"/>
+  <!-- Same page in Arabic at /ar (vercel.json serves index.html there) -->
+  <link rel="alternate" hreflang="en" href="https://www.adifayyad.com/"/>
+  <link rel="alternate" hreflang="ar" href="https://www.adifayyad.com/ar"/>
+  <link rel="alternate" hreflang="x-default" href="https://www.adifayyad.com/"/>
 
   <!-- Open Graph (link previews on WhatsApp, LinkedIn, Facebook…) -->
   <meta property="og:type" content="profile"/>
@@ -47,6 +51,30 @@
   }
   </script>
 
+  <!-- Language: /ar is the Arabic page. Sets lang/dir, the Arabic font and the Arabic
+       search/preview texts before paint. Everything else is translated by js/app.js. -->
+  <script>
+    (function () {
+      if (!/^\/ar(\/|$)/.test(location.pathname)) return;
+      var h = document.documentElement, q = function (s) { return document.querySelector(s); };
+      h.setAttribute('lang', 'ar'); h.setAttribute('dir', 'rtl');
+      var title = 'عدي فتحي فياض · مطوّر Android و Flutter';
+      var desc = 'مطوّر Android و Flutter بخبرة +6 سنوات في Kotlin و Jetpack Compose و Flutter و MVVM. أبني تطبيقات سريعة ومستقرة من الفكرة حتى Google Play و App Store. متاح للعمل الحر.';
+      document.title = title;
+      q('#meta-desc').setAttribute('content', desc);
+      q('#canonical').setAttribute('href', 'https://www.adifayyad.com/ar');
+      q('meta[property="og:url"]').setAttribute('content', 'https://www.adifayyad.com/ar');
+      q('meta[property="og:locale"]').setAttribute('content', 'ar_AR');
+      q('meta[property="og:title"]').setAttribute('content', title);
+      q('meta[property="og:description"]').setAttribute('content', desc);
+      q('meta[name="twitter:title"]').setAttribute('content', title);
+      q('meta[name="twitter:description"]').setAttribute('content', desc);
+      var f = document.createElement('link'); f.rel = 'stylesheet';
+      f.href = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap';
+      document.head.appendChild(f);
+    })();
+  </script>
+
   <!-- Theme: saved choice, else the system setting (runs before paint, so no flash) -->
   <script>
     (function () {
@@ -71,12 +99,12 @@
 
   <!-- Floating WhatsApp -->
   <a v-if="waLink" :href="waLink" class="wa-float" target="_blank" rel="noopener"
-     aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+     :aria-label="t('chatWa')" :title="t('chatWa')">
     <i class="fab fa-whatsapp"></i>
   </a>
 
   <!-- Back to Top -->
-  <button id="back-to-top" class="back-to-top" :class="{ 'above-wa': waLink }" title="Back to top" aria-label="Back to top">
+  <button id="back-to-top" class="back-to-top" :class="{ 'above-wa': waLink }" :title="t('backToTop')" :aria-label="t('backToTop')">
     <i class="fas fa-arrow-up"></i>
   </button>
 
@@ -90,23 +118,24 @@
     <div class="container nav-inner">
       <a class="brand" @click="scrollTo('hero')">
         <span class="brand-mark">{{ initials }}</span>
-        <span class="brand-text">{{ data.name || 'Portfolio' }}<small>mobile engineer</small></span>
+        <span class="brand-text">{{ displayName }}<small>{{ t('brandSub') }}</small></span>
       </a>
       <div :class="['nav-links', { open: mobileMenu }]">
-        <a @click="scrollTo('works')" data-section="works">Work</a>
-        <a @click="scrollTo('services')" data-section="services">Services</a>
-        <a v-if="showPricing" @click="scrollTo('pricing')" data-section="pricing">Pricing</a>
-        <a @click="scrollTo('process')" data-section="process">Process</a>
-        <a @click="scrollTo('testimonials')" data-section="testimonials">Reviews</a>
-        <a @click="scrollTo('about')" data-section="about">About</a>
-        <a @click="scrollTo('contact')" data-section="contact">Contact</a>
+        <a @click="scrollTo('works')" data-section="works">{{ t('nav.works') }}</a>
+        <a @click="scrollTo('services')" data-section="services">{{ t('nav.services') }}</a>
+        <a v-if="showPricing" @click="scrollTo('pricing')" data-section="pricing">{{ t('nav.pricing') }}</a>
+        <a @click="scrollTo('process')" data-section="process">{{ t('nav.process') }}</a>
+        <a @click="scrollTo('testimonials')" data-section="testimonials">{{ t('nav.reviews') }}</a>
+        <a @click="scrollTo('about')" data-section="about">{{ t('nav.about') }}</a>
+        <a @click="scrollTo('contact')" data-section="contact">{{ t('nav.contact') }}</a>
       </div>
       <div class="nav-actions">
-        <button class="icon-btn" @click="toggleTheme" :title="theme === 'dark' ? 'Light mode' : 'Dark mode'" aria-label="Toggle dark mode">
+        <a class="icon-btn lang-btn" :href="t('otherLangHref')" :hreflang="lang === 'ar' ? 'en' : 'ar'" :title="t('otherLangTitle')" :lang="lang === 'ar' ? 'en' : 'ar'">{{ t('otherLangLabel') }}</a>
+        <button class="icon-btn" @click="toggleTheme" :title="theme === 'dark' ? t('lightMode') : t('darkMode')" :aria-label="theme === 'dark' ? t('lightMode') : t('darkMode')">
           <i :class="theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon'"></i>
         </button>
-        <a class="btn btn-primary btn-sm nav-hire" :href="waLink || ('mailto:' + (data.email || ''))" target="_blank" rel="noopener">Hire me</a>
-        <button class="nav-toggle" @click="mobileMenu = !mobileMenu" :class="{ open: mobileMenu }" aria-label="Menu">
+        <a class="btn btn-primary btn-sm nav-hire" :href="waLink || ('mailto:' + (data.email || ''))" target="_blank" rel="noopener">{{ t('hireMe') }}</a>
+        <button class="nav-toggle" @click="mobileMenu = !mobileMenu" :class="{ open: mobileMenu }" :aria-label="t('menu')">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -117,14 +146,14 @@
   <header id="hero" class="hero">
     <div class="container hero-grid">
       <div class="hero-content">
-        <span class="status-chip" data-aos="fade-down"><i></i>{{ data.status || 'Available for work' }}<template v-if="data.location"> · {{ data.location.split(',')[0] }} → remote</template></span>
-        <p class="hero-hi" data-aos="fade-up" data-aos-delay="60">Hi, I'm {{ data.name || 'Your Name' }} 👋</p>
-        <h1 class="hero-title" data-aos="fade-up" data-aos-delay="120">Mobile apps,<br/>built to <span class="hl">just work.</span></h1>
+        <span class="status-chip" data-aos="fade-down"><i></i>{{ L(data, 'status') || t('defaultStatus') }}<template v-if="L(data, 'location')"> · {{ L(data, 'location').split(/[,،]/)[0] }} {{ t('arrow') }} {{ t('remote') }}</template></span>
+        <p class="hero-hi" data-aos="fade-up" data-aos-delay="60">{{ t('hi') }} {{ displayName }} 👋</p>
+        <h1 class="hero-title" data-aos="fade-up" data-aos-delay="120">{{ t('heroTitle1') }}<br/>{{ t('heroTitle2') }}<span class="hl">{{ t('heroTitleHl') }}</span></h1>
         <p class="hero-role" data-aos="fade-up" data-aos-delay="180"><span id="typed-roles"></span><span class="caret"></span></p>
-        <p class="hero-lead" data-aos="fade-up" data-aos-delay="240">{{ data.tagline }}</p>
+        <p class="hero-lead" data-aos="fade-up" data-aos-delay="240">{{ L(data, 'tagline') }}</p>
         <div class="hero-ctas" data-aos="fade-up" data-aos-delay="300">
-          <a class="btn btn-primary" @click="scrollTo('works')"><i class="fas fa-mobile-screen"></i> See my apps</a>
-          <a class="btn btn-ghost" :href="waLink || '#contact'" :target="waLink ? '_blank' : null" rel="noopener"><i :class="waLink ? 'fab fa-whatsapp' : 'fas fa-envelope'"></i> Let's talk</a>
+          <a class="btn btn-primary" @click="scrollTo('works')"><i class="fas fa-mobile-screen"></i> {{ t('seeApps') }}</a>
+          <a class="btn btn-ghost" :href="waLink || '#contact'" :target="waLink ? '_blank' : null" rel="noopener"><i :class="waLink ? 'fab fa-whatsapp' : 'fas fa-envelope'"></i> {{ t('letsTalk') }}</a>
         </div>
         <div class="hero-stats" data-aos="fade-up" data-aos-delay="360">
           <div class="stat" v-for="st in heroStats" :key="st.label"><b>{{ st.value }}</b><span>{{ st.label }}</span></div>
@@ -134,9 +163,8 @@
       <div class="hero-visual" data-aos="fade-left" data-aos-delay="150">
         <!-- Portrait: your photo from the dashboard, or your initials until you add one -->
         <div class="portrait">
-          <img v-if="data.photo && !photoBroken" :src="data.photo" :alt="data.name" @error="photoBroken = true"/>
+          <img v-if="data.photo && !photoBroken" :src="data.photo" :alt="displayName" @error="photoBroken = true"/>
           <div v-else class="portrait-empty"><span>{{ initials }}</span></div>
-          <div class="portrait-tag"><i class="fas fa-circle-check"></i> {{ data.years ? data.years + ' years shipping apps' : 'Shipping apps' }}</div>
         </div>
         <!-- Phone with real app screens -->
         <div class="phone" v-if="heroScreens.length">
@@ -149,6 +177,8 @@
           <div class="phone-caption">{{ heroScreens[screenIndex] && heroScreens[screenIndex].title }}</div>
           <div class="phone-dots"><i v-for="(s, i) in heroScreens" :key="i" :class="{ on: i === screenIndex }" @click="showScreen(i)"></i></div>
         </div>
+        <!-- Tags sit above the photo and phone, never on them -->
+        <div class="float-chip chip-years"><i class="fas fa-circle-check"></i> {{ data.years ? t('yearsShipping', { n: data.years }) : t('shippingApps') }}</div>
         <div class="float-chip chip-a"><i class="devicon-kotlin-plain colored"></i> Kotlin · Compose</div>
         <div class="float-chip chip-b"><i class="devicon-flutter-plain colored"></i> Flutter</div>
       </div>
@@ -165,10 +195,10 @@
     <div class="container">
       <div class="section-head" data-aos="fade-up">
         <div>
-          <span class="eyebrow">// selected work</span>
-          <h2 class="section-title">Apps live in the <span class="hl">stores</span></h2>
+          <span class="eyebrow">{{ t('worksEyebrow') }}</span>
+          <h2 class="section-title">{{ t('worksTitle') }}<span class="hl">{{ t('worksTitleHl') }}</span></h2>
         </div>
-        <p class="section-sub">Real products used every day: booking, shopping, fintech, community and wellness apps, built and shipped end to end.</p>
+        <p class="section-sub">{{ t('worksSub') }}</p>
       </div>
 
       <!-- Featured app: full width -->
@@ -178,13 +208,13 @@
           <div v-else class="wc-placeholder"><span>{{ (worksList[0].title || '?').charAt(0) }}</span></div>
         </a>
         <div class="wf-body">
-          <span class="wf-label">01 / featured app</span>
-          <h3 class="wf-title">{{ worksList[0].title }}</h3>
+          <span class="wf-label">01 / {{ t('featured') }}</span>
+          <h3 class="wf-title">{{ L(worksList[0], 'title') }}</h3>
           <div class="tags">
-            <span class="tag" v-if="worksList[0].tag">{{ worksList[0].tag }}</span>
+            <span class="tag" v-if="worksList[0].tag">{{ L(worksList[0], 'tag') }}</span>
             <span class="tag tag-plat" v-for="p in platformsOf(worksList[0])" :key="p.label"><i :class="p.icon"></i> {{ p.label }}</span>
           </div>
-          <p class="wf-desc">{{ worksList[0].desc }}</p>
+          <p class="wf-desc">{{ L(worksList[0], 'desc') }}</p>
           <div class="wf-ctas" v-if="storeLinks(worksList[0]).length">
             <a v-for="(s, k) in storeLinks(worksList[0])" :key="s.label" :href="s.href" target="_blank" rel="noopener"
                :class="['btn', k === 0 ? 'btn-primary' : 'btn-ghost']"><i :class="s.icon"></i> {{ s.label }}</a>
@@ -201,11 +231,11 @@
           </a>
           <div class="wc-body">
             <div class="tags">
-              <span class="tag" v-if="w.tag">{{ w.tag }}</span>
+              <span class="tag" v-if="w.tag">{{ L(w, 'tag') }}</span>
               <span class="tag tag-plat" v-for="p in platformsOf(w)" :key="p.label"><i :class="p.icon"></i> {{ p.label }}</span>
             </div>
-            <h3 class="wc-title">{{ w.title }}</h3>
-            <p class="wc-desc">{{ w.desc }}</p>
+            <h3 class="wc-title">{{ L(w, 'title') }}</h3>
+            <p class="wc-desc">{{ L(w, 'desc') }}</p>
             <div class="wc-stores" v-if="storeLinks(w).length">
               <a v-for="s in storeLinks(w)" :key="s.label" :href="s.href" target="_blank" rel="noopener" class="wc-store"><i :class="s.icon"></i> {{ s.label }}</a>
             </div>
@@ -220,15 +250,12 @@
     <div class="container">
       <div class="section-head" data-aos="fade-up">
         <div>
-          <span class="eyebrow">// how I build</span>
-          <h2 class="section-title">Engineering, not just <span class="hl">screens</span></h2>
+          <span class="eyebrow">{{ t('buildEyebrow') }}</span>
+          <h2 class="section-title">{{ t('buildTitle') }}<span class="hl">{{ t('buildTitleHl') }}</span></h2>
         </div>
       </div>
       <div class="principles" data-aos="fade-up">
-        <div class="pr"><i class="fas fa-layer-group"></i><h3>Clean Architecture</h3><p>MVVM with clear layers, so features are easy to add and bugs are easy to find.</p></div>
-        <div class="pr"><i class="fas fa-gauge-high"></i><h3>Performance first</h3><p>Fast start-up, smooth scrolling and careful memory use on real, low-end devices.</p></div>
-        <div class="pr"><i class="fas fa-vial-circle-check"></i><h3>Tested releases</h3><p>Test builds every sprint and checks on real devices before anything ships.</p></div>
-        <div class="pr"><i class="fas fa-rocket"></i><h3>Store-ready</h3><p>Listings, signing and releases on Google Play and the App Store, handled for you.</p></div>
+        <div class="pr" v-for="p in t('principles')" :key="p.icon"><i :class="p.icon"></i><h3>{{ p.title }}</h3><p>{{ p.desc }}</p></div>
       </div>
     </div>
   </section>
@@ -238,8 +265,8 @@
     <div class="container">
       <div class="section-head" data-aos="fade-up">
         <div>
-          <span class="eyebrow">// services</span>
-          <h2 class="section-title">What I can <span class="hl">build for you</span></h2>
+          <span class="eyebrow">{{ t('servicesEyebrow') }}</span>
+          <h2 class="section-title">{{ t('servicesTitle') }}<span class="hl">{{ t('servicesTitleHl') }}</span></h2>
         </div>
       </div>
       <div class="services-grid">
@@ -249,8 +276,8 @@
             <span class="sc-icon"><i :class="s.icon || 'fas fa-star'"></i></span>
             <span class="sc-num">{{ String(i + 1).padStart(2, '0') }}</span>
           </div>
-          <h3 class="sc-title">{{ s.title }}</h3>
-          <p class="sc-desc">{{ s.desc }}</p>
+          <h3 class="sc-title">{{ L(s, 'title') }}</h3>
+          <p class="sc-desc">{{ L(s, 'desc') }}</p>
         </div>
       </div>
     </div>
@@ -261,24 +288,24 @@
     <div class="container">
       <div class="section-head" data-aos="fade-up">
         <div>
-          <span class="eyebrow">// pricing</span>
-          <h2 class="section-title">Ways to <span class="hl">work together</span></h2>
+          <span class="eyebrow">{{ t('pricingEyebrow') }}</span>
+          <h2 class="section-title">{{ t('pricingTitle') }}<span class="hl">{{ t('pricingTitleHl') }}</span></h2>
         </div>
-        <p class="section-sub">Clear starting points for the most common projects. Every app is different, so the final quote always follows a short free call.</p>
+        <p class="section-sub">{{ t('pricingSub') }}</p>
       </div>
       <div class="pricing-grid">
         <div v-for="(p, i) in data.packages" :key="i" :class="['price-card', { featured: p.featured }]" data-aos="fade-up" :data-aos-delay="i * 80">
-          <span v-if="p.featured" class="pc-badge">Most popular</span>
-          <h3 class="pc-name">{{ p.name }}</h3>
+          <span v-if="p.featured" class="pc-badge">{{ t('popular') }}</span>
+          <h3 class="pc-name">{{ L(p, 'name') }}</h3>
           <div class="pc-price">
-            <template v-if="p.price"><span class="pc-note">{{ p.priceNote }}</span><strong>{{ p.price }}</strong></template>
-            <template v-else><span class="pc-note">{{ p.priceNote === 'per month' ? 'monthly plan' : 'price' }}</span><strong class="pc-quote">Custom quote</strong></template>
+            <template v-if="p.price"><span class="pc-note">{{ L(p, 'priceNote') }}</span><strong>{{ p.price }}</strong></template>
+            <template v-else><span class="pc-note">{{ p.priceNote === 'per month' ? t('monthlyPlan') : t('price') }}</span><strong class="pc-quote">{{ t('customQuote') }}</strong></template>
           </div>
-          <p class="pc-desc">{{ p.desc }}</p>
+          <p class="pc-desc">{{ L(p, 'desc') }}</p>
           <ul class="pc-features">
-            <li v-for="(f, j) in (p.features || []).filter(Boolean)" :key="j"><i class="fas fa-check"></i> {{ f }}</li>
+            <li v-for="(f, j) in (L(p, 'features') || []).filter(Boolean)" :key="j"><i class="fas fa-check"></i> {{ f }}</li>
           </ul>
-          <a :href="packageLink(p)" target="_blank" rel="noopener" :class="['btn', p.featured ? 'btn-primary' : 'btn-ghost', 'pc-cta']">{{ p.cta || 'Get in touch' }} <i class="fas fa-arrow-right"></i></a>
+          <a :href="packageLink(p)" target="_blank" rel="noopener" :class="['btn', p.featured ? 'btn-primary' : 'btn-ghost', 'pc-cta']">{{ L(p, 'cta') || t('getInTouch') }} <i class="fas fa-arrow-right flip-rtl"></i></a>
         </div>
       </div>
     </div>
@@ -289,18 +316,18 @@
     <div class="container">
       <div class="section-head" data-aos="fade-up">
         <div>
-          <span class="eyebrow">// process</span>
-          <h2 class="section-title">From idea to <span class="hl">the store</span></h2>
+          <span class="eyebrow">{{ t('processEyebrow') }}</span>
+          <h2 class="section-title">{{ t('processTitle') }}<span class="hl">{{ t('processTitleHl') }}</span></h2>
         </div>
       </div>
       <ol class="process-grid">
         <li v-for="(s, i) in data.process" :key="i" class="process-step" data-aos="fade-up" :data-aos-delay="i * 60">
           <div class="ps-top">
             <span class="ps-icon"><i :class="s.icon || 'fas fa-circle'"></i></span>
-            <span class="ps-num">step_{{ String(i + 1).padStart(2, '0') }}</span>
+            <span class="ps-num">{{ t('step') }}{{ String(i + 1).padStart(2, '0') }}</span>
           </div>
-          <h3 class="ps-title">{{ s.title }}</h3>
-          <p class="ps-desc">{{ s.desc }}</p>
+          <h3 class="ps-title">{{ L(s, 'title') }}</h3>
+          <p class="ps-desc">{{ L(s, 'desc') }}</p>
         </li>
       </ol>
     </div>
@@ -311,19 +338,19 @@
     <div class="container">
       <div class="section-head" data-aos="fade-up">
         <div>
-          <span class="eyebrow">// reviews</span>
-          <h2 class="section-title">What clients <span class="hl">say</span></h2>
+          <span class="eyebrow">{{ t('reviewsEyebrow') }}</span>
+          <h2 class="section-title">{{ t('reviewsTitle') }}<span class="hl">{{ t('reviewsTitleHl') }}</span></h2>
         </div>
-        <p class="section-sub" v-if="data.rating">{{ data.rating }} average rating<template v-if="data.ratingSource"> on {{ data.ratingSource }}</template>.</p>
+        <p class="section-sub" v-if="data.rating">{{ t('ratingLine', { r: data.rating }) }}<template v-if="data.ratingSource">{{ t('ratingOn', { s: data.ratingSource }) }}</template>.</p>
       </div>
       <div class="testimonials-grid">
-        <figure v-for="(t, i) in (data.testimonials && data.testimonials.length ? data.testimonials : defaultTestimonials)" :key="i"
+        <figure v-for="(tm, i) in (data.testimonials && data.testimonials.length ? data.testimonials : defaultTestimonials)" :key="i"
                 class="testi-card" data-aos="fade-up" :data-aos-delay="i * 80">
           <div class="testi-stars"><i v-for="s in 5" :key="s" class="fas fa-star"></i></div>
-          <blockquote class="testi-text">{{ t.text }}</blockquote>
+          <blockquote class="testi-text" dir="auto">{{ tm.text }}</blockquote>
           <figcaption class="testi-author">
-            <span class="testi-avatar">{{ t.name ? t.name[0] : 'A' }}</span>
-            <span><span class="testi-name">{{ t.name }}</span><span class="testi-role">{{ t.role }}</span></span>
+            <span class="testi-avatar">{{ tm.name ? tm.name[0] : 'A' }}</span>
+            <span><span class="testi-name">{{ tm.name }}</span><span class="testi-role">{{ tm.role }}</span></span>
           </figcaption>
         </figure>
       </div>
@@ -334,14 +361,14 @@
   <section id="about" class="section">
     <div class="container about-grid">
       <div data-aos="fade-up">
-        <span class="eyebrow">// about</span>
-        <h2 class="section-title">The engineer behind <span class="hl">the apps</span></h2>
-        <p class="about-body">{{ data.about }}</p>
+        <span class="eyebrow">{{ t('aboutEyebrow') }}</span>
+        <h2 class="section-title">{{ t('aboutTitle') }}<span class="hl">{{ t('aboutTitleHl') }}</span></h2>
+        <p class="about-body">{{ L(data, 'about') }}</p>
         <div class="skills" v-if="data.skills && data.skills.length">
           <span class="skill" v-for="s in data.skills" :key="s"><i :class="techIcon(s)"></i> {{ s }}</span>
         </div>
       </div>
-      <div class="code-card" data-aos="fade-up" data-aos-delay="120">
+      <div class="code-card" dir="ltr" data-aos="fade-up" data-aos-delay="120">
         <div class="code-head"><i></i><i></i><i></i><span>Developer.kt</span></div>
 <pre><span class="k">data class</span> <span class="t">Developer</span>(
   <span class="k">val</span> name: <span class="t">String</span> = <span class="s">"{{ data.name }}"</span>,
@@ -364,25 +391,25 @@
   <section id="contact" class="section section-alt">
     <div class="container contact-wrap">
       <div class="contact-left" data-aos="fade-up">
-        <span class="eyebrow">// contact</span>
-        <h2 class="section-title">Let's build <span class="hl">something great</span></h2>
-        <p class="contact-intro">Have a project in mind? Send a message and I'll reply as soon as I can, usually within a day.</p>
+        <span class="eyebrow">{{ t('contactEyebrow') }}</span>
+        <h2 class="section-title">{{ t('contactTitle') }}<span class="hl">{{ t('contactTitleHl') }}</span></h2>
+        <p class="contact-intro">{{ t('contactIntro') }}</p>
         <div class="contact-details">
           <a v-if="data.email" :href="'mailto:' + data.email" class="contact-row">
             <span class="cr-icon"><i class="fas fa-envelope"></i></span>
-            <span><strong>Email</strong><span>{{ data.email }}</span></span>
+            <span><strong>{{ t('email') }}</strong><span dir="ltr">{{ data.email }}</span></span>
           </a>
           <a v-if="data.phone" :href="waLink" target="_blank" rel="noopener" class="contact-row">
             <span class="cr-icon"><i class="fab fa-whatsapp"></i></span>
-            <span><strong>WhatsApp</strong><span dir="ltr">{{ data.phone }}</span></span>
+            <span><strong>{{ t('whatsapp') }}</strong><span dir="ltr">{{ data.phone }}</span></span>
           </a>
-          <div v-if="data.location" class="contact-row">
+          <div v-if="L(data, 'location')" class="contact-row">
             <span class="cr-icon"><i class="fas fa-location-dot"></i></span>
-            <span><strong>Location</strong><span>{{ data.location }} · working remotely</span></span>
+            <span><strong>{{ t('location') }}</strong><span>{{ L(data, 'location') }} · {{ t('workingRemotely') }}</span></span>
           </div>
         </div>
         <div class="contact-profiles" v-if="profileLinks.length">
-          <span class="cp-label">Find me on</span>
+          <span class="cp-label">{{ t('findMe') }}</span>
           <div class="cp-list">
             <a v-for="l in profileLinks" :key="l.url" :href="l.url" target="_blank" rel="noopener" class="cp-chip"><i :class="l.icon"></i> {{ l.label }}</a>
           </div>
@@ -390,14 +417,14 @@
       </div>
       <form class="contact-form" @submit.prevent="submitForm" data-aos="fade-up" data-aos-delay="120">
         <div class="cf-row">
-          <label class="cf-field"><span>Name</span><input v-model="form.name" type="text" placeholder="Your name" required/></label>
-          <label class="cf-field"><span>Email</span><input v-model="form.email" type="email" placeholder="you@company.com" required/></label>
+          <label class="cf-field"><span>{{ t('fName') }}</span><input v-model="form.name" type="text" :placeholder="t('fNamePh')" required/></label>
+          <label class="cf-field"><span>{{ t('fEmail') }}</span><input v-model="form.email" type="email" dir="ltr" placeholder="you@company.com" required/></label>
         </div>
-        <label class="cf-field"><span>Subject</span><input v-model="form.subject" type="text" placeholder="New app, update, consulting…"/></label>
-        <label class="cf-field"><span>Message</span><textarea v-model="form.message" placeholder="Tell me about your app" rows="5" required></textarea></label>
+        <label class="cf-field"><span>{{ t('fSubject') }}</span><input v-model="form.subject" type="text" :placeholder="t('fSubjectPh')"/></label>
+        <label class="cf-field"><span>{{ t('fMessage') }}</span><textarea v-model="form.message" :placeholder="t('fMessagePh')" rows="5" required></textarea></label>
         <button type="submit" class="btn btn-primary btn-block" :disabled="formSent">
-          <span v-if="!formSent"><i class="fas fa-paper-plane"></i> Send message</span>
-          <span v-else><i class="fas fa-check"></i> Message sent!</span>
+          <span v-if="!formSent"><i class="fas fa-paper-plane flip-rtl"></i> {{ t('send') }}</span>
+          <span v-else><i class="fas fa-check"></i> {{ t('sent') }}</span>
         </button>
       </form>
     </div>
@@ -406,20 +433,20 @@
   <!-- ── FOOTER ── -->
   <footer class="footer">
     <div class="container footer-cta" v-if="waLink || data.email">
-      <span class="eyebrow">// {{ (data.status || 'Available for new projects').toLowerCase() }}</span>
-      <h2 class="footer-title">Have an app idea?<br/><span class="hl">Let's build it together.</span></h2>
+      <span class="eyebrow">// {{ lang === 'ar' ? (L(data, 'status') || t('defaultStatus')) : (data.status || t('defaultStatus')).toLowerCase() }}</span>
+      <h2 class="footer-title">{{ t('footerTitle') }}<br/><span class="hl">{{ t('footerTitleHl') }}</span></h2>
       <div class="footer-btns">
-        <a v-if="waLink" :href="waLink" target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
-        <a v-if="data.email" :href="'mailto:' + data.email" class="btn btn-ghost"><i class="fas fa-envelope"></i> Send an email</a>
+        <a v-if="waLink" :href="waLink" target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-whatsapp"></i> {{ t('chatWa') }}</a>
+        <a v-if="data.email" :href="'mailto:' + data.email" class="btn btn-ghost"><i class="fas fa-envelope"></i> {{ t('sendEmail') }}</a>
       </div>
     </div>
     <div class="footer-bottom">
       <div class="container footer-bottom-inner">
-        <span class="footer-brand"><span class="brand-mark sm">{{ initials }}</span> {{ data.name || 'Portfolio' }}</span>
-        <span class="footer-copy">© {{ currentYear }} · Built with care, shipped to the stores</span>
+        <span class="footer-brand"><span class="brand-mark sm">{{ initials }}</span> {{ displayName }}</span>
+        <span class="footer-copy">© {{ currentYear }} · {{ t('copyright') }}</span>
         <div class="footer-socials">
           <a v-for="l in profileLinks" :key="l.url" :href="l.url" target="_blank" rel="noopener" :aria-label="l.label" :title="l.label"><i :class="l.icon"></i></a>
-          <a v-if="data.email" :href="'mailto:' + data.email" aria-label="Email" title="Email"><i class="fas fa-envelope"></i></a>
+          <a v-if="data.email" :href="'mailto:' + data.email" :aria-label="t('email')" :title="t('email')"><i class="fas fa-envelope"></i></a>
         </div>
       </div>
     </div>
@@ -429,6 +456,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.global.prod.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/animations.js"></script>
 <script src="js/app.js"></script>
 </body>

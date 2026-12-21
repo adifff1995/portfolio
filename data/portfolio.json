@@ -43,22 +43,30 @@
     {
       "icon": "fas fa-mobile-screen",
       "title": "Android & Flutter Apps",
-      "desc": "Native Android apps in Kotlin and Jetpack Compose, or Flutter apps for Android and iOS from one codebase, built on Clean Architecture so they stay easy to grow."
+      "desc": "Native Android apps in Kotlin and Jetpack Compose, or Flutter apps for Android and iOS from one codebase, built on Clean Architecture so they stay easy to grow.",
+      "titleAr": "تطبيقات Android و Flutter",
+      "descAr": "تطبيقات Android أصلية بـ Kotlin و Jetpack Compose، أو تطبيقات Flutter لـ Android و iOS من كود واحد، مبنية على Clean Architecture لتبقى سهلة التطوير والتوسع."
     },
     {
       "icon": "fas fa-wand-magic-sparkles",
       "title": "AI Features Integration",
-      "desc": "Chatbots, smart recommendations and predictive features that make your app more useful, wired in securely and with costs under control."
+      "desc": "Chatbots, smart recommendations and predictive features that make your app more useful, wired in securely and with costs under control.",
+      "titleAr": "دمج ميزات الذكاء الاصطناعي",
+      "descAr": "روبوتات محادثة وتوصيات ذكية وميزات تنبؤية تجعل تطبيقك أكثر فائدة، مدمجة بشكل آمن وبتكاليف تحت السيطرة."
     },
     {
       "icon": "fas fa-gauge-high",
       "title": "App Maintenance & Performance",
-      "desc": "Crash fixes, speed improvements and OS and library updates that keep your app stable, fast and ready for new Android and iOS versions."
+      "desc": "Crash fixes, speed improvements and OS and library updates that keep your app stable, fast and ready for new Android and iOS versions.",
+      "titleAr": "صيانة التطبيقات وتحسين الأداء",
+      "descAr": "إصلاح الأعطال وتحسين السرعة وتحديث النظام والمكتبات، ليبقى تطبيقك مستقراً وسريعاً وجاهزاً لإصدارات Android و iOS الجديدة."
     },
     {
       "icon": "fas fa-chalkboard-user",
       "title": "Consulting & Training",
-      "desc": "Architecture reviews, technical guidance and hands-on Android and Flutter training for teams and students, built around real-world projects."
+      "desc": "Architecture reviews, technical guidance and hands-on Android and Flutter training for teams and students, built around real-world projects.",
+      "titleAr": "استشارات وتدريب",
+      "descAr": "مراجعة المعمارية وتوجيه تقني وتدريب عملي على Android و Flutter للفرق والطلاب، مبني على مشاريع حقيقية."
     }
   ],
   "works": [
@@ -68,7 +76,9 @@
       "desc": "Book salon appointments in seconds: find nearby salons, compare ratings, prices and staff, and get reminders before your visit.",
       "play": "https://play.google.com/store/apps/details?id=com.fx.shafrah.co",
       "appStore": "https://apps.apple.com/us/app/shafrah-%D8%B4%D9%81%D8%B1%D8%A9/id6451049037",
-      "image": "assets/works/shafrah.jpg"
+      "image": "assets/works/shafrah.jpg",
+      "tagAr": "حجز صالونات",
+      "descAr": "احجز موعدك في الصالون خلال ثوانٍ: اعثر على الصالونات القريبة، وقارن التقييمات والأسعار والموظفين، واستلم تذكيراً قبل موعدك."
     },
     {
       "tag": "Local Shopping",
@@ -76,7 +86,9 @@
       "desc": "One app for everyday shopping: browse local stores and shops, order what you need and manage it all in one place.",
       "play": "https://play.google.com/store/apps/details?id=com.app.yakfek",
       "appStore": "",
-      "image": "assets/works/matnookh.jpg"
+      "image": "assets/works/matnookh.jpg",
+      "tagAr": "تسوّق محلي",
+      "descAr": "تطبيق واحد لتسوّقك اليومي: تصفّح المتاجر والمحلات القريبة، واطلب ما تحتاجه، وتابع كل شيء من مكان واحد."
     },
     {
       "tag": "Wellness · AI",
@@ -84,7 +96,9 @@
       "desc": "A mindfulness and reflection app with a guided three-part journey, an AI guide for real-time questions and daily peace messages, in 4 languages.",
       "play": "https://play.google.com/store/apps/details?id=com.alek.peacebooster&hl=en",
       "appStore": "",
-      "image": "assets/works/peace-booster.jpg"
+      "image": "assets/works/peace-booster.jpg",
+      "tagAr": "صحة نفسية · ذكاء اصطناعي",
+      "descAr": "تطبيق للتأمل والتفكّر برحلة إرشادية من ثلاث مراحل، ومرشد ذكي يجيب عن أسئلتك فوراً، ورسائل سلام يومية، بأربع لغات."
     },
     {
       "tag": "Community",
@@ -92,7 +106,9 @@
       "desc": "The official app of Burlington Masjid, North Carolina: prayer and Jumuah times, services and announcements in one place.",
       "play": "https://play.google.com/store/apps/details?id=com.app.masajid",
       "appStore": "https://apps.apple.com/us/app/burlington-masjid/id1514502928",
-      "image": "assets/works/burlington-masjid.jpg"
+      "image": "assets/works/burlington-masjid.jpg",
+      "tagAr": "مجتمع",
+      "descAr": "التطبيق الرسمي لمسجد برلينغتون في ولاية نورث كارولاينا: مواقيت الصلاة والجمعة، والخدمات والإعلانات في مكان واحد."
     },
     {
       "tag": "Productivity",
@@ -100,7 +116,9 @@
       "desc": "A habit tracker that helps you build good habits, stay consistent and reach your goals.",
       "play": "https://play.google.com/store/apps/details?id=com.mas.checkit",
       "appStore": "https://apps.apple.com/us/app/check-it-by-mas/id1636208149",
-      "image": "assets/works/check-it.jpg"
+      "image": "assets/works/check-it.jpg",
+      "tagAr": "إنتاجية",
+      "descAr": "متتبّع عادات يساعدك على بناء عادات جيدة، والاستمرار عليها، والوصول إلى أهدافك."
     },
     {
       "tag": "Fintech",
@@ -108,7 +126,9 @@
       "desc": "Pay bills to any provider from your phone: scan a QR code or open a link, pay by card or PayPal, and track every transaction.",
       "play": "https://play.google.com/store/apps/details?id=com.billapp.billbusiness",
       "appStore": "",
-      "image": "assets/works/bill-business.jpg"
+      "image": "assets/works/bill-business.jpg",
+      "tagAr": "تقنية مالية",
+      "descAr": "ادفع فواتيرك لأي جهة من هاتفك: امسح رمز QR أو افتح رابطاً، وادفع بالبطاقة أو PayPal، وتابع كل معاملاتك."
     },
     {
       "tag": "Education",
@@ -116,7 +136,9 @@
       "desc": "Palestine's largest directory of trainers and courses, connecting students with the right trainer and program.",
       "play": "https://play.google.com/store/apps/details?id=com.mtc.tawerni",
       "appStore": "",
-      "image": "assets/works/tawerni.jpg"
+      "image": "assets/works/tawerni.jpg",
+      "tagAr": "تعليم",
+      "descAr": "أكبر دليل للمدربين والدورات في فلسطين، يربط الطلاب بالمدرب والبرنامج المناسب."
     },
     {
       "tag": "Food Delivery",
@@ -124,7 +146,9 @@
       "desc": "Order food, get it delivered and book services, all from one app.",
       "play": "https://play.google.com/store/apps/details?id=com.app.nowuser",
       "appStore": "",
-      "image": "assets/works/now.jpg"
+      "image": "assets/works/now.jpg",
+      "tagAr": "توصيل طعام",
+      "descAr": "اطلب طعامك واستلمه حتى بابك، واحجز الخدمات، كل ذلك من تطبيق واحد."
     },
     {
       "tag": "Salon Management",
@@ -132,7 +156,9 @@
       "desc": "The salon owner's app: today's bookings, revenue and team on one screen, with new bookings in a tap.",
       "play": "https://play.google.com/store/apps/details?id=com.shafrah.business",
       "appStore": "https://apps.apple.com/us/app/shafrah-business-%D9%84%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84/id6759796821",
-      "image": "assets/works/shafrah-business.jpg"
+      "image": "assets/works/shafrah-business.jpg",
+      "tagAr": "إدارة صالونات",
+      "descAr": "تطبيق صاحب الصالون: حجوزات اليوم والإيرادات والفريق في شاشة واحدة، وحجز جديد بلمسة واحدة."
     }
   ],
   "testimonials": [
@@ -246,32 +272,57 @@
     {
       "icon": "fas fa-magnifying-glass",
       "title": "Discovery",
-      "desc": "We talk through your idea, users and goals, then agree on scope, timeline and budget."
+      "desc": "We talk through your idea, users and goals, then agree on scope, timeline and budget.",
+      "titleAr": "الاكتشاف",
+      "descAr": "نناقش فكرتك ومستخدميك وأهدافك، ثم نتفق على النطاق والمدة والميزانية."
     },
     {
       "icon": "fas fa-pen-ruler",
       "title": "Design",
-      "desc": "Wireframes and screens you can click through before a single line of code is written."
+      "desc": "Wireframes and screens you can click through before a single line of code is written.",
+      "titleAr": "التصميم",
+      "descAr": "مخططات وشاشات تفاعلية تجرّبها قبل كتابة أي سطر كود."
     },
     {
       "icon": "fas fa-code",
       "title": "Build",
-      "desc": "Clean Kotlin or Flutter code, with regular test builds you can install and try."
+      "desc": "Clean Kotlin or Flutter code, with regular test builds you can install and try.",
+      "titleAr": "التطوير",
+      "descAr": "كود Kotlin أو Flutter نظيف، مع نسخ تجريبية منتظمة تثبّتها وتجرّبها بنفسك."
     },
     {
       "icon": "fas fa-vial",
       "title": "Test",
-      "desc": "Testing on real devices and OS versions, so your users never meet the bugs."
+      "desc": "Testing on real devices and OS versions, so your users never meet the bugs.",
+      "titleAr": "الاختبار",
+      "descAr": "اختبار على أجهزة حقيقية وإصدارات أنظمة مختلفة، حتى لا يواجه مستخدموك الأخطاء."
     },
     {
       "icon": "fas fa-rocket",
       "title": "Publish",
-      "desc": "Store listing, screenshots and release on Google Play and the App Store, handled end to end."
+      "desc": "Store listing, screenshots and release on Google Play and the App Store, handled end to end.",
+      "titleAr": "النشر",
+      "descAr": "صفحة المتجر والصور والإطلاق على Google Play و App Store، من البداية حتى النهاية."
     },
     {
       "icon": "fas fa-life-ring",
       "title": "Support",
-      "desc": "After launch I stay on: fixes, updates and new features as your app grows."
+      "desc": "After launch I stay on: fixes, updates and new features as your app grows.",
+      "titleAr": "الدعم",
+      "descAr": "أبقى معك بعد الإطلاق: إصلاحات وتحديثات وميزات جديدة مع نمو تطبيقك."
     }
-  ]
+  ],
+  "nameAr": "عدي فتحي فياض",
+  "taglineAr": "أبني تطبيقات موبايل سريعة ومستقرة يحبها المستخدمون، Android أصلي و Flutter، من الفكرة الأولى حتى Google Play و App Store.",
+  "statusAr": "متاح للعمل",
+  "locationAr": "غزة، فلسطين",
+  "rolesAr": [
+    "مطوّر Android و Flutter أول",
+    "Kotlin و Jetpack Compose",
+    "Flutter و Dart",
+    "MVVM و Clean Architecture",
+    "تطبيقات موبايل بالذكاء الاصطناعي",
+    "متاح للعمل الحر"
+  ],
+  "aboutAr": "أساعد الشركات ورواد الأعمال على تحويل أفكارهم إلى تطبيقات موبايل قوية وقابلة للتوسع. بخبرة تزيد عن 6 سنوات في تطوير الموبايل، بـ Kotlin لتطبيقات Android الأصلية و Flutter للتطبيقات متعددة المنصات، أبني تطبيقات تعمل بكفاءة اليوم، وتبقى سهلة الصيانة وجاهزة للمستقبل. يغطي عملي دورة التطوير كاملة، من قرارات المعمارية حتى واجهة مستخدم مصقولة، مع تركيز على كود نظيف ومنظم يصمد مع الوقت. أتخصص في معمارية MVVM و Jetpack Compose و Flutter، وفي ميزات الذكاء الاصطناعي مثل روبوتات المحادثة والتوصيات الذكية والتحليلات التنبؤية التي ترتقي بتجربة المستخدم. سواء كنت تحتاج تطبيق Android أو Flutter كاملاً من الصفر، أو تحسيناً شاملاً للأداء، أو إضافة ميزات ذكية لمنتج قائم، أقدّم حلولاً سريعة ومستقرة ومتوافقة مع أهداف عملك. لنبنِ شيئاً رائعاً معاً."
 }

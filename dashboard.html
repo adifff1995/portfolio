@@ -227,21 +227,38 @@
           </div>
         </div>
         <div class="form-field">
+          <label>Full Name <small class="ar-badge">عربي · /ar</small></label>
+          <input v-model="data.nameAr" type="text" dir="rtl" placeholder="الاسم بالعربي"/>
+        </div>
+        <div class="form-field">
           <label>Hero Tagline</label>
           <input v-model="data.tagline" type="text" placeholder="A creative developer building beautiful digital experiences."/>
+        </div>
+        <div class="form-field">
+          <label>Hero Tagline <small class="ar-badge">عربي · /ar</small></label>
+          <input v-model="data.taglineAr" type="text" dir="rtl" placeholder="الجملة التعريفية بالعربي"/>
         </div>
         <div class="form-field">
           <label>Typed Roles <small>(comma-separated — animated under your name)</small></label>
           <input v-model="rolesInput" type="text" placeholder="Senior Android Developer, Kotlin & Jetpack Compose, ..."/>
         </div>
         <div class="form-field">
+          <label>Typed Roles <small class="ar-badge">عربي · /ar</small> <small>(separate with commas)</small></label>
+          <input v-model="rolesArInput" type="text" dir="rtl" placeholder="مطوّر Android و Flutter، ..."/>
+        </div>
+        <div class="form-field">
           <label>About Me / Experience Summary</label>
           <textarea v-model="data.about" rows="6" placeholder="Write a compelling summary of your professional background, skills, and what drives you..."></textarea>
+        </div>
+        <div class="form-field">
+          <label>About Me <small class="ar-badge">عربي · /ar</small></label>
+          <textarea v-model="data.aboutAr" rows="6" dir="rtl" placeholder="نبذة عنك بالعربي"></textarea>
         </div>
         <div class="form-grid-3">
           <div class="form-field">
             <label>Status Badge</label>
             <input v-model="data.status" type="text" placeholder="Available for work"/>
+            <input v-model="data.statusAr" type="text" dir="rtl" placeholder="بالعربي: متاح للعمل" style="margin-top:.4rem;"/>
           </div>
           <div class="form-field">
             <label>Years Experience</label>
@@ -330,6 +347,11 @@
               <label>Description</label>
               <textarea v-model="s.desc" rows="2" placeholder="Describe this service..."></textarea>
             </div>
+            <div class="form-field">
+              <label>Title &amp; Description <small class="ar-badge">عربي · /ar</small></label>
+              <input v-model="s.titleAr" type="text" dir="rtl" placeholder="اسم الخدمة بالعربي"/>
+              <textarea v-model="s.descAr" rows="2" dir="rtl" placeholder="وصف الخدمة بالعربي" style="margin-top:.4rem;"></textarea>
+            </div>
           </div>
         </div>
         <button class="btn-add" @click="data.services.push({icon:'fas fa-star',title:'',desc:''})">
@@ -375,6 +397,11 @@
               <textarea v-model="p.desc" rows="2" placeholder="Who it's for and what they get..."></textarea>
             </div>
             <div class="form-field">
+              <label>Name &amp; Description <small class="ar-badge">عربي · /ar</small></label>
+              <input v-model="p.nameAr" type="text" dir="rtl" placeholder="اسم الباقة بالعربي"/>
+              <textarea v-model="p.descAr" rows="2" dir="rtl" placeholder="وصف الباقة بالعربي" style="margin-top:.4rem;"></textarea>
+            </div>
+            <div class="form-field">
               <label>What's Included (one per line)</label>
               <textarea rows="5" :value="(p.features || []).join('\n')" @input="p.features = $event.target.value.split('\n')" placeholder="Discovery call&#10;Google Play publishing"></textarea>
             </div>
@@ -413,6 +440,11 @@
               <label>Description</label>
               <textarea v-model="s.desc" rows="2" placeholder="What happens in this step..."></textarea>
             </div>
+            <div class="form-field">
+              <label>Title &amp; Description <small class="ar-badge">عربي · /ar</small></label>
+              <input v-model="s.titleAr" type="text" dir="rtl" placeholder="اسم الخطوة بالعربي"/>
+              <textarea v-model="s.descAr" rows="2" dir="rtl" placeholder="شرح الخطوة بالعربي" style="margin-top:.4rem;"></textarea>
+            </div>
           </div>
         </div>
         <button class="btn-add" @click="(data.process = data.process || []).push({icon:'fas fa-circle',title:'',desc:''})">
@@ -442,6 +474,14 @@
             <div class="form-field">
               <label>Description</label>
               <textarea v-model="w.desc" rows="2" placeholder="Brief description..."></textarea>
+            </div>
+            <div class="form-field">
+              <label>Tag &amp; Description <small class="ar-badge">عربي · /ar</small> <small>(title stays the same unless you fill the third box)</small></label>
+              <div class="form-grid-2">
+                <input v-model="w.tagAr" type="text" dir="rtl" placeholder="التصنيف بالعربي"/>
+                <input v-model="w.titleAr" type="text" dir="rtl" placeholder="اسم التطبيق بالعربي (اختياري)"/>
+              </div>
+              <textarea v-model="w.descAr" rows="2" dir="rtl" placeholder="وصف التطبيق بالعربي" style="margin-top:.4rem;"></textarea>
             </div>
             <div class="form-grid-2">
               <div class="form-field">
@@ -526,6 +566,7 @@
         <div class="form-field">
           <label>Location / City</label>
           <input v-model="data.location" type="text" placeholder="New York, USA"/>
+          <input v-model="data.locationAr" type="text" dir="rtl" placeholder="بالعربي: غزة، فلسطين" style="margin-top:.4rem;"/>
         </div>
         <div class="form-field">
           <label>Contact Form Endpoint <small>(optional — e.g. https://formspree.io/f/xxxx; empty = opens visitor's email app)</small></label>

@@ -94,6 +94,7 @@ createApp({
       data: { ...DEFAULT_DATA },
       skillsInput: '',
       rolesInput: '',
+      rolesArInput: '',
 
       /* GitHub publishing */
       gh: { owner:'', repo:'', branch:'main', token:'' },
@@ -236,6 +237,7 @@ createApp({
       });
       this.skillsInput = (this.data.skills || []).join(', ');
       this.rolesInput  = (this.data.roles  || []).join(', ');
+      this.rolesArInput = (this.data.rolesAr || []).join('، ');
       /* pre-fill security form username */
       this.getStoredCreds().then(c => { this.secForm.username = c.username; });
     },
@@ -244,6 +246,7 @@ createApp({
       const list = v => v.split(',').map(x => x.trim()).filter(Boolean);
       this.data.skills = list(this.skillsInput);
       this.data.roles  = list(this.rolesInput);
+      this.data.rolesAr = this.rolesArInput.split(/[,،]/).map(x => x.trim()).filter(Boolean);
       (this.data.packages || []).forEach(p => { p.features = (p.features || []).map(f => f.trim()).filter(Boolean); });
       return this.data;
     },
