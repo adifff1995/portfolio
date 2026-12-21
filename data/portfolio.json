@@ -251,5 +251,27 @@
       "title": "Support",
       "desc": "After launch I stay on: fixes, updates and new features as your app grows."
     }
+  ],
+  "heroScreens": [
+    {
+      "title": "Matnookh",
+      "image": "assets/screens/matnookh.jpg"
+    },
+    {
+      "title": "Check it by MAS!",
+      "image": "assets/screens/check-it.jpg"
+    },
+    {
+      "title": "Now",
+      "image": "assets/screens/now.jpg"
+    },
+    {
+      "title": "Peace Booster",
+      "image": "assets/screens/peace-booster.jpg"
+    },
+    {
+      "title": "Tawerni",
+      "image": "assets/screens/tawerni.jpg"
+    }
   ]
 }

@@ -32,14 +32,29 @@ const DEFAULT_TESTIMONIALS = [
   { name: 'Lina Hoffman',   role: 'Founder, DesignLab', text: 'Creative, professional, and reliable. Our product received incredible feedback from users — a huge part of that is thanks to this collaboration.' },
 ];
 
-const MARQUEE_ITEMS = [
-  { icon: 'fas fa-star', label: 'Vue.js' }, { icon: 'fas fa-star', label: 'React' },
-  { icon: 'fas fa-star', label: 'Node.js' }, { icon: 'fas fa-star', label: 'TypeScript' },
-  { icon: 'fas fa-star', label: 'Figma' }, { icon: 'fas fa-star', label: 'TailwindCSS' },
-  { icon: 'fas fa-star', label: 'PostgreSQL' }, { icon: 'fas fa-star', label: 'Docker' },
-  { icon: 'fas fa-star', label: 'AWS' }, { icon: 'fas fa-star', label: 'GraphQL' },
-  { icon: 'fas fa-star', label: 'Python' }, { icon: 'fas fa-star', label: 'Nuxt.js' },
+const MARQUEE_ITEMS = ['Kotlin', 'Android', 'Jetpack Compose', 'Flutter', 'Dart', 'Java', 'Firebase', 'Git'];
+
+// Phone screens shown in the hero when the data has none
+const DEFAULT_HERO_SCREENS = [
+  { title: 'Matnookh', image: 'assets/screens/matnookh.jpg' },
+  { title: 'Check it by MAS!', image: 'assets/screens/check-it.jpg' },
+  { title: 'Now', image: 'assets/screens/now.jpg' },
+  { title: 'Peace Booster', image: 'assets/screens/peace-booster.jpg' },
+  { title: 'Tawerni', image: 'assets/screens/tawerni.jpg' },
 ];
+
+// Logo for a skill name (Devicon brand logos, Font Awesome for the rest)
+const TECH_ICONS = {
+  'kotlin': 'devicon-kotlin-plain colored', 'android': 'devicon-android-plain colored',
+  'jetpack compose': 'devicon-jetpackcompose-plain colored', 'compose': 'devicon-jetpackcompose-plain colored',
+  'flutter': 'devicon-flutter-plain colored', 'dart': 'devicon-dart-plain colored',
+  'java': 'devicon-java-plain colored', 'c#': 'devicon-csharp-plain colored', 'swift': 'devicon-swift-plain colored',
+  'firebase': 'devicon-firebase-plain colored', 'git': 'devicon-git-plain colored', 'figma': 'devicon-figma-plain colored',
+  'room database': 'devicon-sqlite-plain colored', 'sqlite': 'devicon-sqlite-plain colored',
+  'mvvm': 'fas fa-layer-group', 'clean architecture': 'fas fa-layer-group',
+  'mobile development': 'fas fa-mobile-screen', 'ai': 'fas fa-wand-magic-sparkles',
+};
+const techIconFor = name => TECH_ICONS[String(name || '').trim().toLowerCase()] || 'fas fa-code';
 
 const { createApp } = Vue;
 
@@ -53,6 +68,9 @@ createApp({
       form: { name: '', email: '', subject: '', message: '' },
       formSent: false,
       brokenImages: {},   // project images that failed to load → show placeholder
+      photoBroken: false,
+      screenIndex: 0,     // hero phone: which screen is showing
+      theme: document.documentElement.getAttribute('data-theme') || 'light',
       currentYear: new Date().getFullYear(),
       defaultServices:     DEFAULT_DATA.services,
       defaultWorks:        DEFAULT_DATA.works,
@@ -73,6 +91,22 @@ createApp({
         { icon: 'fas fa-users',     value: this.data.clients,  rawVal: parse(this.data.clients),  label: 'Happy Clients',      short: 'Clients' },
         { icon: 'fas fa-calendar',  value: this.data.years,    rawVal: parse(this.data.years),    label: 'Years Experience',   short: 'Years' },
       ].filter(c => c.value);  // hide empty stats instead of showing fake numbers
+    },
+    // Hero numbers; empty ones are left out
+    heroStats() {
+      const d = this.data;
+      const plus = v => String(v || '').trim().replace(/^\+(.*)$/, '$1+');
+      return [
+        d.years && { value: plus(d.years), label: 'years in mobile' },
+        this.worksList.length && d.works && d.works.length && { value: d.works.length, label: 'apps in the stores' },
+        d.projects && { value: plus(d.projects), label: 'projects delivered' },
+        d.rating && { value: String(d.rating).replace(/\s+/g, ''), label: (d.ratingSource ? d.ratingSource + ' ' : '') + 'rating' },
+      ].filter(Boolean);
+    },
+    // Screens that rotate inside the hero phone
+    heroScreens() {
+      const list = (this.data.heroScreens || []).filter(s => s && s.image);
+      return list.length ? list : DEFAULT_HERO_SCREENS;
     },
     // Works to show (falls back to the demo list only when there is no data)
     worksList() {
@@ -142,6 +176,33 @@ createApp({
       if (web)  out.push({ href: web,  icon: 'fas fa-arrow-up-right-from-square', label: 'Website' });
       return out;
     },
+    // Platform tags for a work, from the store links it has
+    platformsOf(w) {
+      const l = this.storeLinks(w).map(x => x.label);
+      return [
+        l.includes('Google Play') && { label: 'Android', icon: 'fab fa-android' },
+        l.includes('App Store')   && { label: 'iOS',     icon: 'fab fa-apple' },
+      ].filter(Boolean);
+    },
+    techIcon(name) { return techIconFor(name); },
+    toggleTheme() {
+      this.theme = this.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', this.theme);
+      try { localStorage.setItem('theme', this.theme); } catch (e) {}
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', this.theme === 'dark' ? '#0a0f1c' : '#f8fafc');
+    },
+    showScreen(i) {
+      this.screenIndex = i;
+      clearInterval(this.screenTimer);
+      this.startScreens();
+    },
+    startScreens() {
+      if (this.heroScreens.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      this.screenTimer = setInterval(() => {
+        this.screenIndex = (this.screenIndex + 1) % this.heroScreens.length;
+      }, 2800);
+    },
     primaryLink(w) {
       const l = this.storeLinks(w)[0];
       return l ? l.href : undefined;
@@ -174,15 +235,12 @@ createApp({
     buildMarquee() {
       const track = document.getElementById('marquee-track');
       if (!track) return;
-      // Use skills from data if available
-      const items = (this.data.skills && this.data.skills.length)
-        ? this.data.skills.map(s => ({ icon: 'fas fa-diamond', label: s }))
-        : MARQUEE_ITEMS;
-      // Duplicate for seamless infinite scroll
-      const doubled = [...items, ...items, ...items];
-      track.innerHTML = doubled.map(it =>
-        `<div class="marquee-item"><i class="${it.icon}"></i> <strong>${it.label}</strong></div>`
-      ).join('');
+      // Skills from the data, each with its logo
+      const names = (this.data.skills && this.data.skills.length) ? this.data.skills : MARQUEE_ITEMS;
+      const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const items = names.map(n => `<span class="tech"><i class="${techIconFor(n)}"></i>${esc(n)}</span>`).join('');
+      // Three copies so the strip can loop without a gap
+      track.innerHTML = items + items + items;
     },
 
     updatePageMeta() {
@@ -219,8 +277,9 @@ createApp({
     // Wait for Vue to finish rendering
     await this.$nextTick();
 
-    // Build marquee
+    // Build the stack strip and start the hero phone
     this.buildMarquee();
+    this.startScreens();
 
     // Init AOS
     if (typeof AOS !== 'undefined') {
@@ -235,5 +294,6 @@ createApp({
 
   beforeUnmount() {
     window.removeEventListener('scroll', this.onScroll);
+    clearInterval(this.screenTimer);
   },
 }).mount('#app');

@@ -257,8 +257,19 @@
           <input v-model="skillsInput" type="text" placeholder="Vue.js, React, Node.js, Figma, Python..."/>
         </div>
         <div class="form-field" v-if="data.photo">
-          <label>Photo Preview</label>
-          <img :src="data.photo" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid var(--border2);" @error="data.photo=''"/>
+          <label>Photo Preview <small>(shown in a 4:5 frame in the hero; a portrait photo looks best)</small></label>
+          <img v-if="!badImages[data.photo]" :key="data.photo" :src="data.photo" style="width:96px;height:120px;border-radius:12px;object-fit:cover;border:2px solid var(--border2);" @error="badImages[data.photo] = true"/>
+          <small v-else style="color:#c0392b;"><i class="fas fa-triangle-exclamation"></i> This photo could not load. Use a direct image link (i.ibb.co/...).</small>
+        </div>
+        <div class="form-field">
+          <label>Hero Phone Screens <small>(rotate inside the phone in the hero; any screenshot size works)</small></label>
+          <div v-for="(s, i) in data.heroScreens" :key="i" style="display:flex;gap:.6rem;align-items:center;margin-bottom:.5rem;">
+            <img v-if="s.image && !badImages[s.image]" :key="s.image" :src="s.image" style="width:34px;height:64px;border-radius:6px;object-fit:cover;flex-shrink:0;border:1px solid var(--border2);" @error="badImages[s.image] = true"/>
+            <input v-model="s.title" type="text" placeholder="App name" style="flex:1;"/>
+            <input v-model="s.image" type="text" placeholder="https://i.ibb.co/... or assets/screens/..." style="flex:2;"/>
+            <button type="button" class="btn-remove" style="position:static;flex-shrink:0;" @click="data.heroScreens.splice(i, 1)" title="Remove"><i class="fas fa-trash"></i></button>
+          </div>
+          <button type="button" class="btn-add" @click="(data.heroScreens = data.heroScreens || []).push({ title: '', image: '' })"><i class="fas fa-plus"></i> Add Screen</button>
         </div>
         <button class="btn-save" @click="saveSection('profile')"><i class="fas fa-save"></i> Save Profile</button>
       </div>
