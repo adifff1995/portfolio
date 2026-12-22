@@ -344,10 +344,10 @@
         <p class="section-sub" v-if="data.rating">{{ t('ratingLine', { r: data.rating }) }}<template v-if="data.ratingSource">{{ t('ratingOn', { s: data.ratingSource }) }}</template>.</p>
       </div>
       <div class="testimonials-grid">
-        <figure v-for="(tm, i) in (data.testimonials && data.testimonials.length ? data.testimonials : defaultTestimonials)" :key="i"
+        <figure v-for="(tm, i) in reviewsList" :key="i"
                 class="testi-card" data-aos="fade-up" :data-aos-delay="i * 80">
           <div class="testi-stars"><i v-for="s in 5" :key="s" class="fas fa-star"></i></div>
-          <blockquote class="testi-text" dir="auto">{{ tm.text }}</blockquote>
+          <blockquote class="testi-text" dir="auto"><p v-for="(q, k) in tm.texts" :key="k">“{{ q }}”</p></blockquote>
           <figcaption class="testi-author">
             <span class="testi-avatar">{{ tm.name ? tm.name[0] : 'A' }}</span>
             <span><span class="testi-name">{{ tm.name }}</span><span class="testi-role">{{ tm.role }}</span></span>

@@ -125,8 +125,19 @@ createApp({
         d.upwork   && { label: 'Upwork',   url: d.upwork,   icon: 'fab fa-upwork' },
         d.github   && { label: 'GitHub',   url: d.github,   icon: 'fab fa-github' },
         d.website  && { label: 'Website',  url: d.website,  icon: 'fas fa-globe' },
-        ...(d.customLinks || []).filter(l => l && l.url).map(l => ({ label: l.label || l.url, url: l.url, icon: 'fas fa-link' })),
+        ...(d.customLinks || []).filter(l => l && l.url).map(l => ({ label: this.L(l, 'label') || l.url, url: l.url, icon: 'fas fa-link' })),
       ].filter(Boolean);
+    },
+    // Reviews: several quotes from the same client share one card
+    reviewsList() {
+      const src = (this.data.testimonials && this.data.testimonials.length) ? this.data.testimonials : this.defaultTestimonials;
+      const byName = new Map();
+      src.filter(t => t && t.text).forEach(t => {
+        const key = (t.name || '').trim().toLowerCase() || Symbol();
+        if (!byName.has(key)) byName.set(key, { name: t.name, role: t.role, texts: [] });
+        byName.get(key).texts.push(t.text);
+      });
+      return [...byName.values()];
     },
     // Pricing shows only when switched on in the dashboard and packages exist
     showPricing() {

@@ -55,6 +55,13 @@
       "descAr": "روبوتات محادثة وتوصيات ذكية وميزات تنبؤية تجعل تطبيقك أكثر فائدة، مدمجة بشكل آمن وبتكاليف تحت السيطرة."
     },
     {
+      "icon": "fas fa-clipboard-check",
+      "title": "App QA & UI/UX Audit",
+      "desc": "A full pre-launch check of your apps and dashboard: every flow tested on real devices, the build compared with the approved designs, Arabic RTL reviewed, and a clear PDF report with screenshots and priorities.",
+      "titleAr": "فحص ومراجعة التطبيقات قبل الإطلاق",
+      "descAr": "فحص شامل لتطبيقاتك ولوحة التحكم قبل الإطلاق: تجربة كل المسارات على أجهزة حقيقية، ومطابقة التنفيذ مع التصاميم المعتمدة، ومراجعة العربية واتجاه RTL، وتقرير PDF واضح بالصور والأولويات."
+    },
+    {
       "icon": "fas fa-gauge-high",
       "title": "App Maintenance & Performance",
       "desc": "Crash fixes, speed improvements and OS and library updates that keep your app stable, fast and ready for new Android and iOS versions.",
@@ -180,8 +187,9 @@
   ],
   "customLinks": [
     {
-      "label": "Motaqal",
-      "url": "https://mostaql.com/u/Adi_Fayyad"
+      "label": "Mostaql",
+      "url": "https://mostaql.com/u/Adi_Fayyad",
+      "labelAr": "مستقل"
     }
   ],
   "packages": [
